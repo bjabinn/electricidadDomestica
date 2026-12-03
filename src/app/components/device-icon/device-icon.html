@@ -1,0 +1,62 @@
+<ng-container [ngSwitch]="kind()">
+
+  <!-- Caja de registro: tapa de registro con tornillos y entradas de cable -->
+  <svg:g *ngSwitchCase="'caja-registro'">
+    <svg:rect x="-34" y="-34" width="68" height="68" rx="10" fill="#eeece4" stroke="#aba597" stroke-width="2" />
+    <svg:rect x="-25" y="-25" width="50" height="50" rx="6" fill="none" stroke="#cac5b6" stroke-width="1.5" />
+    <svg:rect x="-7" y="-35" width="14" height="5" rx="1.5" fill="#8d8878" />
+    <svg:rect x="-7" y="30" width="14" height="5" rx="1.5" fill="#8d8878" />
+    <svg:circle cx="-25" cy="-25" r="3" fill="#6c6758" />
+    <svg:circle cx="25" cy="-25" r="3" fill="#6c6758" />
+    <svg:circle cx="-25" cy="25" r="3" fill="#6c6758" />
+    <svg:circle cx="25" cy="25" r="3" fill="#6c6758" />
+    <svg:circle cx="0" cy="0" r="5" fill="#dddad0" stroke="#9c9688" stroke-width="1.5" />
+    <svg:line x1="-3" y1="0" x2="3" y2="0" stroke="#6c6758" stroke-width="1.5" />
+  </svg:g>
+
+  <!-- Interruptores / conmutadores / cruzamientos: placa blanca + balancín -->
+  <svg:g *ngSwitchCase="'interruptor-simple'">
+    <ng-container *ngTemplateOutlet="switchPlate"></ng-container>
+  </svg:g>
+  <svg:g *ngSwitchCase="'conmutador'">
+    <ng-container *ngTemplateOutlet="switchPlate"></ng-container>
+  </svg:g>
+  <svg:g *ngSwitchCase="'cruzamiento'">
+    <ng-container *ngTemplateOutlet="switchPlate"></ng-container>
+  </svg:g>
+
+  <!-- Punto de luz: bombilla -->
+  <svg:g *ngSwitchCase="'punto-luz'">
+    <svg:defs>
+      <svg:filter id="bulbGlow" x="-150%" y="-150%" width="400%" height="400%">
+        <svg:feGaussianBlur stdDeviation="6" result="blur" />
+        <svg:feMerge>
+          <svg:feMergeNode in="blur" />
+          <svg:feMergeNode in="SourceGraphic" />
+        </svg:feMerge>
+      </svg:filter>
+    </svg:defs>
+    <svg:circle cx="0" cy="-4" r="22" [attr.fill]="on() ? '#ffe066' : '#dcdcdc'"
+                [attr.stroke]="on() ? '#f4b400' : '#9a9a9a'" stroke-width="2"
+                [attr.filter]="on() ? 'url(#bulbGlow)' : null" />
+    <svg:rect x="-8" y="16" width="16" height="12" rx="2" fill="#b0b0b0" stroke="#777" stroke-width="1" />
+    <svg:line x1="-5" y1="20" x2="5" y2="20" stroke="#777" stroke-width="1" />
+    <svg:line x1="-5" y1="24" x2="5" y2="24" stroke="#777" stroke-width="1" />
+  </svg:g>
+
+  <!-- Enchufe: placa blanca con 2 orificios + toma de tierra -->
+  <svg:g *ngSwitchCase="'enchufe'">
+    <svg:rect x="-26" y="-26" width="52" height="52" rx="6" fill="#f7f7f2" stroke="#999" stroke-width="2" />
+    <svg:circle cx="-9" cy="-4" r="4.5" fill="#2b2b2b" />
+    <svg:circle cx="9" cy="-4" r="4.5" fill="#2b2b2b" />
+    <svg:rect x="-3" y="8" width="6" height="9" rx="2" fill="#2b2b2b" />
+    <svg:circle cx="16" cy="-18" r="3" fill="#d6372f" />
+  </svg:g>
+
+</ng-container>
+
+<ng-template #switchPlate>
+  <svg:rect x="-24" y="-28" width="48" height="56" rx="6" fill="#f7f7f2" stroke="#999" stroke-width="2" />
+  <svg:rect x="-14" y="-10" width="28" height="22" rx="4" fill="#e3e3dd" stroke="#777" stroke-width="1.5"
+            [attr.transform]="pressed() ? 'translate(0,5)' : 'translate(0,-5)'" />
+</ng-template>

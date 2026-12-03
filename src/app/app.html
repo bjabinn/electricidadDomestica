@@ -1,0 +1,30 @@
+<div class="page">
+  <header class="page__header">
+    <h1>Electricidad de la casa, paso a paso</h1>
+    <p>
+      Conecta los terminales del mismo color para tender cada cable. Cuando el cableado de un
+      circuito esté completo, haz clic en sus interruptores para encender y apagar la luz. El
+      icono "i" de cada dispositivo muestra cómo está conectado por dentro.
+    </p>
+
+    <ul class="legend">
+      <li *ngFor="let c of legend">
+        <span class="dot" [style.background]="hex[c]"></span>
+        {{ colorLabel[c] }}
+      </li>
+    </ul>
+  </header>
+
+  <main>
+    <app-circuit-board
+      *ngFor="let c of circuits"
+      [circuit]="c.spec"
+      [lightOn]="c.lightOn()"
+      (togglePower)="onTogglePower(c)"
+      (wiringReset)="onWiringReset(c)"
+      (infoRequested)="onInfoRequested($event)"
+    ></app-circuit-board>
+  </main>
+
+  <app-device-zoom [device]="selectedDevice()" (closed)="closeZoom()"></app-device-zoom>
+</div>

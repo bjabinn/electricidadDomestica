@@ -1,0 +1,71 @@
+<article class="board">
+  <header class="board__header">
+    <h2>{{ circuit.title }}</h2>
+    <p>{{ circuit.description }}</p>
+    <div class="board__status">
+      <span [class.done]="wiringComplete()">
+        {{ wiringComplete() ? '¡Cableado completo! Ya puedes accionar los interruptores.'
+                            : 'Cableado: ' + completed().size + ' / ' + circuit.connections.length + ' conexiones' }}
+      </span>
+      <button type="button" (click)="resetWiring()">Reiniciar cableado</button>
+    </div>
+  </header>
+
+  <div class="board__scene">
+    <svg [attr.viewBox]="'0 0 ' + circuit.canvas.width + ' ' + circuit.canvas.height" class="board__svg">
+      <svg:defs>
+        <svg:pattern id="pencilHatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+          <svg:line x1="0" y1="0" x2="0" y2="7" stroke="#8d8878" stroke-width="1" stroke-opacity="0.16" />
+        </svg:pattern>
+      </svg:defs>
+      <svg:polygon [attr.points]="roomFaces().wallLeft" class="wall wall-left" />
+      <svg:polygon [attr.points]="roomFaces().wallRight" class="wall wall-right" />
+      <svg:polygon [attr.points]="roomFaces().floor" class="floor" />
+      <svg:polygon [attr.points]="roomFaces().wallLeft" fill="url(#pencilHatch)" stroke="none" />
+      <svg:polygon [attr.points]="roomFaces().wallRight" fill="url(#pencilHatch)" stroke="none" />
+
+      <!-- cabos de tierra decorativos (no forman parte del ejercicio) -->
+      <ng-container *ngFor="let d of circuit.devices">
+        <svg:g *ngIf="d.decorativeGround">
+          <svg:path [attr.d]="groundStubPath(d)" [attr.stroke]="color('tierra')" stroke-width="2.5" />
+          <svg:g [attr.transform]="'translate(' + groundSymbolPos(d).x + ',' + groundSymbolPos(d).y + ')'">
+            <svg:line x1="-8" y1="0" x2="8" y2="0" [attr.stroke]="color('tierra')" stroke-width="2" />
+            <svg:line x1="-5" y1="4" x2="5" y2="4" [attr.stroke]="color('tierra')" stroke-width="2" />
+            <svg:line x1="-2.5" y1="8" x2="2.5" y2="8" [attr.stroke]="color('tierra')" stroke-width="2" />
+          </svg:g>
+        </svg:g>
+      </ng-container>
+
+      <!-- dispositivos, apoyados sobre el plano de su pared/techo -->
+      <ng-container *ngFor="let d of circuit.devices">
+        <svg:g [attr.transform]="deviceTransform(d)" appDeviceIcon [kind]="d.kind"
+               [on]="d.kind === 'punto-luz' && lightOn" [pressed]="isPressed(d.id)" class="device"
+               [class.interactive]="d.interactive" [class.pending]="d.interactive && !wiringComplete()"
+               (click)="onDeviceClick(d)"></svg:g>
+
+        <svg:text [attr.x]="labelPos(d).x" [attr.y]="labelPos(d).y" text-anchor="middle">{{ d.label }}</svg:text>
+      </ng-container>
+
+      <!-- cables, solo visibles una vez conectados; por encima de los dispositivos -->
+      <svg:path *ngFor="let c of circuit.connections" [attr.d]="connectionPath(c.id)" fill="none"
+                [attr.stroke]="color(c.color)" class="wire" [class.hidden]="!isConnectionDone(c.id)"
+                [class.flowing]="lightOn && isConnectionDone(c.id)" />
+
+      <!-- botones "i" de info, siempre clicables por encima de los cables -->
+      <ng-container *ngFor="let d of circuit.devices">
+        <svg:g [attr.transform]="'translate(' + infoBtnPos(d).x + ',' + infoBtnPos(d).y + ')'" class="info-btn"
+               (click)="onInfoClick(d, $event)">
+          <svg:circle r="7" />
+          <svg:text y="3">i</svg:text>
+        </svg:g>
+      </ng-container>
+
+      <!-- terminales: clica dos del mismo color para tender el cable -->
+      <svg:circle *ngFor="let t of circuit.terminalPoints" [attr.cx]="terminalScreen(t.key).x"
+                  [attr.cy]="terminalScreen(t.key).y" r="3.5" [attr.fill]="color(t.color)"
+                  [class]="terminalClass(t.key)" (click)="onTerminalClick(t.key)">
+        <svg:title>{{ colorLabel(t.color) }}</svg:title>
+      </svg:circle>
+    </svg>
+  </div>
+</article>

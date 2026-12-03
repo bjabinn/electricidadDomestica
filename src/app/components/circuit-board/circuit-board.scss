@@ -1,0 +1,164 @@
+.board {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 1.25rem 1.5rem 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+  margin-bottom: 1.75rem;
+}
+
+.board__header {
+  h2 {
+    margin: 0 0 0.25rem;
+    font-size: 1.1rem;
+    color: #1f2328;
+  }
+  p {
+    margin: 0 0 0.75rem;
+    color: #5a6069;
+    font-size: 0.92rem;
+    max-width: 60rem;
+  }
+}
+
+.board__status {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+
+  span {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #8a6d1f;
+
+    &.done {
+      color: #1f8a3c;
+    }
+  }
+
+  button {
+    border: 1px solid #d7dbe0;
+    background: #fff;
+    color: #42484f;
+    padding: 0.3rem 0.7rem;
+    border-radius: 7px;
+    font-size: 0.8rem;
+    cursor: pointer;
+
+    &:hover {
+      background: #f4f5f6;
+    }
+  }
+}
+
+.board__scene {
+  padding: 0.5rem 0 1.5rem;
+}
+
+.board__svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 10px 10px rgba(20, 22, 26, 0.12));
+
+  .floor {
+    fill: #efece4;
+    stroke: #cdd2d9;
+    stroke-width: 2;
+  }
+
+  .wall-left {
+    fill: #f6f4ef;
+    stroke: #d7dbe1;
+    stroke-width: 2;
+  }
+
+  .wall-right {
+    fill: #fbfaf7;
+    stroke: #d7dbe1;
+    stroke-width: 2;
+  }
+
+  .wire {
+    stroke-width: 1.5;
+    stroke-dasharray: 5 4;
+    stroke-linecap: round;
+  }
+
+  // shortcut: anima todos los cables del circuito cableado cuando la luz está
+  // encendida (no solo el viajero realmente conmutado), porque no modelamos la
+  // posición física de cada interruptor. Si se modela, animar solo el tramo activo.
+  .wire.flowing {
+    animation: wire-flow 0.6s linear infinite;
+  }
+
+  @keyframes wire-flow {
+    to {
+      stroke-dashoffset: -9;
+    }
+  }
+
+  path.hidden {
+    display: none;
+  }
+
+  text {
+    font-size: 10px;
+    fill: #40464d;
+    font-family: inherit;
+  }
+
+  .device {
+    cursor: default;
+  }
+
+  .device.interactive {
+    cursor: pointer;
+  }
+
+  .device.interactive.pending {
+    opacity: 0.55;
+  }
+
+  .info-btn {
+    cursor: pointer;
+
+    circle {
+      fill: #fff;
+      stroke: #aeb4bb;
+      stroke-width: 1.5;
+    }
+
+    text {
+      font-size: 9px;
+      font-weight: 700;
+      fill: #6b7178;
+      text-anchor: middle;
+    }
+
+    &:hover circle {
+      stroke: #6a7bd8;
+    }
+  }
+
+  .terminal {
+    cursor: pointer;
+    stroke: #fff;
+    stroke-width: 1.5;
+
+    &.armed {
+      stroke: #1f2328;
+      stroke-width: 3;
+    }
+
+    &.invalid {
+      stroke: #d6372f;
+      stroke-width: 3;
+    }
+
+    &.done {
+      stroke: #fff;
+    }
+  }
+}
