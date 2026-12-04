@@ -153,8 +153,8 @@ export const CIRCUITS: CircuitSpec[] = [
       { key: 'conmB-viajero1', deviceId: 'conm-b', dx: -16, color: 'viajero1' },
       { key: 'conmB-viajero2', deviceId: 'conm-b', dx: 0, color: 'viajero2' },
       { key: 'conmB-comun', deviceId: 'conm-b', dx: 16, color: 'retorno' },
-      { key: 'luz-retorno', deviceId: 'luz-conmutada', dx: -8, color: 'retorno' },
-      { key: 'luz-neutro', deviceId: 'luz-conmutada', dx: 8, color: 'neutro' },
+      { key: 'luz-retorno', deviceId: 'luz-conmutada', dx: 8, color: 'retorno' },
+      { key: 'luz-neutro', deviceId: 'luz-conmutada', dx: -8, color: 'neutro' },
     ],
     connections: [
       { id: 'fase', from: 'caja-fase', to: 'conmA-comun', color: 'fase' },
