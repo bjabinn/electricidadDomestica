@@ -163,14 +163,14 @@ export const CIRCUITS: CircuitSpec[] = [
         from: 'conmA-viajero1',
         to: 'conmB-viajero1',
         color: 'viajero1',
-        waypoints: [{ x: 0, z: 0, y: 54 }],
+        waypoints: [{ x: 0, z: 0, y: 40 }],
       },
       {
         id: 'viajero2',
         from: 'conmA-viajero2',
         to: 'conmB-viajero2',
         color: 'viajero2',
-        waypoints: [{ x: 0, z: 0, y: 70 }],
+        waypoints: [{ x: 0, z: 0, y: 84 }],
       },
       {
         id: 'retorno',
