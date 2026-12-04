@@ -11,6 +11,59 @@
     <h3>{{ device!.label }}</h3>
     <p class="panel__explicacion">{{ device!.explicacion }}</p>
 
+    <div class="mech" *ngIf="hasMechanism(device!.kind)" (click)="toggleMech()" role="button" tabindex="0"
+         (keydown.enter)="toggleMech()" (keydown.space)="toggleMech()">
+
+      <!-- Interruptor simple: contacto que abre o cierra el paso -->
+      <svg *ngIf="device!.kind === 'interruptor-simple'" viewBox="0 0 160 100" class="mech__svg">
+        <svg:circle cx="20" cy="50" r="6" [attr.fill]="hex[device!.terminals[0].color]" />
+        <svg:circle cx="140" cy="50" r="6" [attr.fill]="hex[device!.terminals[1].color]" />
+        <svg:line x1="140" y1="50" x2="100" y2="50" stroke="#aaa" stroke-width="4" stroke-linecap="round" />
+        <svg:line x1="20" y1="50" [attr.x2]="mechOn() ? 100 : 68" [attr.y2]="mechOn() ? 50 : 20"
+                  [attr.stroke]="mechOn() ? hex[device!.terminals[0].color] : '#888'"
+                  stroke-width="4" stroke-linecap="round" />
+      </svg>
+
+      <!-- Conmutador: la palanca conecta el común a uno de los dos viajeros -->
+      <ng-container *ngIf="device!.kind === 'conmutador'">
+        <svg viewBox="0 0 160 100" class="mech__svg">
+          <svg:circle cx="20" cy="50" r="6" [attr.fill]="hex[comun(device!.terminals).color]" />
+          <svg:circle cx="140" cy="20" r="6" [attr.fill]="hex[viajero1(device!.terminals).color]" />
+          <svg:circle cx="140" cy="80" r="6" [attr.fill]="hex[viajero2(device!.terminals).color]" />
+          <svg:line x1="140" y1="20" x2="104" y2="20"
+                    [attr.stroke]="mechOn() ? '#ccc' : hex[viajero1(device!.terminals).color]"
+                    stroke-width="4" stroke-linecap="round" />
+          <svg:line x1="140" y1="80" x2="104" y2="80"
+                    [attr.stroke]="mechOn() ? hex[viajero2(device!.terminals).color] : '#ccc'"
+                    stroke-width="4" stroke-linecap="round" />
+          <svg:line x1="20" y1="50" x2="104" [attr.y2]="mechOn() ? 80 : 20"
+                    [attr.stroke]="mechOn() ? hex[viajero2(device!.terminals).color] : hex[viajero1(device!.terminals).color]"
+                    stroke-width="4" stroke-linecap="round" />
+        </svg>
+      </ng-container>
+
+      <!-- Cruzamiento: dos vías que quedan rectas o se cruzan -->
+      <ng-container *ngIf="device!.kind === 'cruzamiento'">
+        <svg viewBox="0 0 160 100" class="mech__svg">
+          <svg:circle cx="20" cy="20" r="6" [attr.fill]="hex[device!.terminals[0].color]" />
+          <svg:circle cx="20" cy="80" r="6" [attr.fill]="hex[device!.terminals[1].color]" />
+          <svg:circle cx="140" cy="20" r="6" [attr.fill]="hex[device!.terminals[2].color]" />
+          <svg:circle cx="140" cy="80" r="6" [attr.fill]="hex[device!.terminals[3].color]" />
+          <svg:line x1="20" y1="20" [attr.x2]="140" [attr.y2]="mechOn() ? 80 : 20"
+                    [attr.stroke]="hex[device!.terminals[0].color]" stroke-width="4" stroke-linecap="round" />
+          <svg:line x1="20" y1="80" [attr.x2]="140" [attr.y2]="mechOn() ? 20 : 80"
+                    [attr.stroke]="hex[device!.terminals[1].color]" stroke-width="4" stroke-linecap="round" />
+        </svg>
+      </ng-container>
+
+      <p class="mech__hint">
+        {{ device!.kind === 'interruptor-simple' ? (mechOn() ? 'Cerrado: pasa corriente' : 'Abierto: circuito cortado')
+           : device!.kind === 'conmutador' ? ('Conectado al ' + (mechOn() ? viajero2(device!.terminals).label : viajero1(device!.terminals).label))
+           : (mechOn() ? 'Cruzado' : 'Recto') }}
+        · toca para accionarlo
+      </p>
+    </div>
+
     <h4>Conexiones de este terminal</h4>
     <ul class="terminal-list">
       <li *ngFor="let t of device!.terminals">

@@ -108,7 +108,7 @@ export const CIRCUITS: CircuitSpec[] = [
         kind: 'conmutador',
         label: 'Conmutador A',
         explicacion:
-          'Tiene 3 terminales: la entrada común (fase) y dos "viajeros". Según la posición de la palanca, conecta la entrada a uno u otro viajero, que viajan hasta el conmutador B.',
+          'Tiene 3 terminales: la entrada común (fase) y dos "viajeros". Según la posición de la palanca, conecta la entrada a uno u otro viajero, que viajan hasta el conmutador B. La luz se enciende cuando A y B apuntan al mismo viajero; por eso pulsar cualquiera de los dos siempre cambia el estado de la luz.',
         interactive: true,
         pos: { x: 0, z: 106, y: 70 },
         terminals: [
@@ -122,7 +122,7 @@ export const CIRCUITS: CircuitSpec[] = [
         kind: 'conmutador',
         label: 'Conmutador B',
         explicacion:
-          'Recibe los dos viajeros del conmutador A y los reúne en su terminal común, que sale hacia la lámpara como retorno. Si las posiciones de A y B "coinciden" el circuito queda cerrado.',
+          'Recibe los dos viajeros del conmutador A y los reúne en su terminal común, que sale hacia la lámpara como retorno. Si las posiciones de A y B "coinciden" el circuito queda cerrado; si no coinciden, queda cortado a mitad de camino. Como mover cualquiera de los dos cambia siempre de "coinciden" a "no coinciden" (o al revés), cualquiera de los dos interruptores invierte la luz.',
         interactive: true,
         pos: { x: 106, z: 0, y: 70 },
         terminals: [
@@ -215,7 +215,8 @@ export const CIRCUITS: CircuitSpec[] = [
         id: 'conm-c1',
         kind: 'conmutador',
         label: 'Conmutador A',
-        explicacion: 'Igual que un conmutador normal: reparte la fase hacia uno de los dos viajeros.',
+        explicacion:
+          'Igual que un conmutador normal: reparte la fase hacia uno de los dos viajeros. La luz se enciende cuando A y B (con los cruzamientos intermedios) dejan los viajeros "alineados" de punta a punta.',
         interactive: true,
         pos: { x: 0, z: 106, y: 70 },
         terminals: [
@@ -229,7 +230,7 @@ export const CIRCUITS: CircuitSpec[] = [
         kind: 'cruzamiento',
         label: 'Cruzamiento',
         explicacion:
-          'Tiene 4 terminales (2 de entrada, 2 de salida). Según su posición, deja los viajeros "rectos" o los cruza. Permite insertar puntos de control intermedios entre los dos conmutadores de los extremos.',
+          'Tiene 4 terminales (2 de entrada, 2 de salida). Según su posición, deja los viajeros "rectos" (cada entrada sale por su misma salida) o los cruza (cada entrada sale por la otra). Como cambiar de recto a cruzado siempre altera si los viajeros quedan alineados entre los dos conmutadores de los extremos, permite añadir tantos puntos de control intermedios como se quiera sin perder el "cualquiera invierte la luz".',
         interactive: true,
         pos: { x: 0, z: 234, y: 70 },
         terminals: [
@@ -278,8 +279,8 @@ export const CIRCUITS: CircuitSpec[] = [
       { key: 'conmB-viajero1', deviceId: 'conm-c2', dx: -16, color: 'viajero1' },
       { key: 'conmB-viajero2', deviceId: 'conm-c2', dx: 0, color: 'viajero2' },
       { key: 'conmB-comun', deviceId: 'conm-c2', dx: 16, color: 'retorno' },
-      { key: 'luz-retorno', deviceId: 'luz-cruzamiento', dx: -8, color: 'retorno' },
-      { key: 'luz-neutro', deviceId: 'luz-cruzamiento', dx: 8, color: 'neutro' },
+      { key: 'luz-retorno', deviceId: 'luz-cruzamiento', dx: 8, color: 'retorno' },
+      { key: 'luz-neutro', deviceId: 'luz-cruzamiento', dx: -8, color: 'neutro' },
     ],
     connections: [
       { id: 'fase', from: 'caja-fase', to: 'conmA-comun', color: 'fase' },
@@ -290,14 +291,14 @@ export const CIRCUITS: CircuitSpec[] = [
         from: 'cruz-out1',
         to: 'conmB-viajero1',
         color: 'viajero1',
-        waypoints: [{ x: 0, z: 0, y: 54 }],
+        waypoints: [{ x: 0, z: 0, y: 30 }],
       },
       {
         id: 'viajero2-out',
         from: 'cruz-out2',
         to: 'conmB-viajero2',
         color: 'viajero2',
-        waypoints: [{ x: 0, z: 0, y: 70 }],
+        waypoints: [{ x: 0, z: 0, y: 12 }],
       },
       {
         id: 'retorno',

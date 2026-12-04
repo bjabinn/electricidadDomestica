@@ -63,8 +63,9 @@
       <!-- terminales: clica dos del mismo color para tender el cable -->
       <svg:circle *ngFor="let t of circuit.terminalPoints" [attr.cx]="terminalScreen(t.key).x"
                   [attr.cy]="terminalScreen(t.key).y" r="3.5" [attr.fill]="color(t.color)"
-                  [class]="terminalClass(t.key)" (click)="onTerminalClick(t.key)">
-        <svg:title>{{ colorLabel(t.color) }}</svg:title>
+                  [class]="terminalClass(t.key)" (click)="onTerminalClick(t.key)"
+                  (dblclick)="onTerminalDoubleClick(t.key)">
+        <svg:title>{{ colorLabel(t.color) }}{{ terminalClass(t.key).includes('done') ? ' · doble clic para desconectar' : '' }}</svg:title>
       </svg:circle>
     </svg>
   </div>

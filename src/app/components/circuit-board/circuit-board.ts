@@ -202,6 +202,19 @@ export class CircuitBoard {
     this.armed.set(null);
   }
 
+  onTerminalDoubleClick(key: string): void {
+    const conn = this.circuit.connections.find(
+      (c) => (c.from === key || c.to === key) && this.isConnectionDone(c.id),
+    );
+    if (!conn) return;
+    this.completed.update((s) => {
+      const next = new Set(s);
+      next.delete(conn.id);
+      return next;
+    });
+    this.armed.set(null);
+  }
+
   onDeviceClick(device: DeviceSpec): void {
     if (!device.interactive || !this.wiringComplete()) {
       return;
