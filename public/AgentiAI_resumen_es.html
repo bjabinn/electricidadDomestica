@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Engineer Agentic Track: The Complete Agent &amp; MCP Course — Resumen por lecciones</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#1d2430;--mut:#5b6678;--acc:#0f5fd7;--line:#e2e6ee}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{display:flex;max-width:1200px;margin:0 auto}
+nav{position:sticky;top:0;align-self:flex-start;height:100vh;overflow:auto;width:310px;padding:24px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:18px 0 6px}
+nav a{display:block;color:var(--ink);text-decoration:none;padding:3px 8px;border-radius:6px}
+nav a:hover{background:#e8eefb;color:var(--acc)}
+main{flex:1;padding:32px 40px;min-width:0}
+h1{margin:0 0 4px;font-size:30px}
+.sub{color:var(--mut);margin:0 0 24px}
+.sec{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--acc);border-bottom:2px solid var(--acc);padding-bottom:4px;margin:36px 0 16px}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 26px;margin:0 0 18px}
+h2{margin:0 0 8px;font-size:20px}
+ul{margin:4px 0 4px 20px;padding:0}li{margin:3px 0}
+code{background:#eef1f6;padding:1px 5px;border-radius:4px;font-size:.92em}
+.nocap{background:#fff7ed;border-left:4px solid #b54708;padding:10px 14px;border-radius:0 8px 8px 0}
+@media(max-width:860px){.wrap{display:block}nav{position:static;height:auto;width:auto;border:0}main{padding:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<strong>AI Engineer Agentic Track: The Complete Agent &amp; MCP Course</strong>
+<h2>1. Semana 1</h2>
+<a href="#l1">1. Día 1 · Tu primer agente autónomo con n8n (demo sin código)</a>
+<a href="#l2">2. Día 1 · Hoja de ruta: 6 semanas y 8 proyectos</a>
+<a href="#l3">3. Tu camino para ser un AI Engineer competente</a>
+<a href="#l4">4. Día 1 · Preparación del entorno: UV, claves API, costes y repo</a>
+<a href="#l5">5. Día 1 · Windows: instalar Cursor y Git, clonar el repo y ejecutar UV</a>
+<a href="#l6">6. Día 1 · Mac: instalar Cursor y Git, clonar el repo y ejecutar UV</a>
+<a href="#l7">7. Día 1 · Clave de OpenAI y fichero .env para el primer lab</a>
+<a href="#l8">8. Día 1 · Primera llamada a la API de OpenAI y encadenado de llamadas</a>
+<a href="#l9">9. Día 2 · ¿Qué es un agente de IA? Workflows frente a agentes</a>
+<a href="#l10">10. Día 2 · Patrones de diseño: encadenado, enrutado, orquestador…</a>
+<a href="#l11">11. Día 2 · Riesgos, guardrails, evals y trampas que evitar</a>
+<a href="#l12">12. Día 3 · Proveedores de LLM: OpenAI, Claude, Gemini, Ollama, Groq</a>
+<a href="#l13">13. Día 3 · Configurar varias claves API y generar la pregunta</a>
+<a href="#l14">14. Día 3 · Llamar a 8 LLM con la API compatible con OpenAI</a>
+<a href="#l15">15. Día 3 · Instalar Ollama y ejecutar LLM locales</a>
+<a href="#l16">16. Día 3 · LLM como juez para clasificar varios modelos</a>
+<a href="#l17">17. Día 4 · El panorama de agentes: frameworks, runtimes y constructores</a>
+<a href="#l18">18. Día 4 · Cómo funciona de verdad la llamada a herramientas</a>
+<a href="#l19">19. Día 4 · Empezar el gemelo digital: leer un PDF y system prompts</a>
+<a href="#l20">20. Día 4 · Interfaz de chat con Gradio y primera herramienta</a>
+<a href="#l21">21. Día 4 · Construir el bucle de agente desde cero con while</a>
+<a href="#l22">22. Día 5 · Context engineering: memoria, herramientas y RAG</a>
+<a href="#l23">23. Día 5 · Herramientas del gemelo con notificaciones Pushover</a>
+<a href="#l24">24. Día 5 · Gestionar varias llamadas a herramientas con globals</a>
+<a href="#l25">25. Día 5 · Bucle de agente del gemelo y prueba en Gradio</a>
+<a href="#l26">26. Día 5 · Refactorizar el gemelo en módulos Python</a>
+<a href="#l27">27. Día 5 · Desplegar el gemelo en Hugging Face Spaces</a>
+<a href="#l28">28. Día 5 · Bucle de agente visible con checklist, como Claude Code</a>
+<h2>2. Semana 2</h2>
+<a href="#l29">29. Día 1 · Introducción al OpenAI Agents SDK y asyncio</a>
+<a href="#l30">30. Día 1 · Conceptos del Agents SDK: Agent, trace y Runner.run</a>
+<a href="#l31">31. Día 1 · Primer agente: Runner y trazas</a>
+<a href="#l32">32. Día 1 · Herramientas con el decorador function_tool</a>
+<a href="#l33">33. Día 1 · Memoria con sesiones y SQLiteSession</a>
+<a href="#l34">34. Día 2 · Equipo de ventas multiagente: tres formas de orquestar</a>
+<a href="#l35">35. Día 2 · Herramientas de envío de correo</a>
+<a href="#l36">36. Día 2 · Orquestación por código frente a por LLM</a>
+<a href="#l37">37. Día 2 · Orquestar agentes por código con asyncio.gather</a>
+<a href="#l38">38. Día 2 · Agentes como herramientas con un Sales Manager</a>
+<a href="#l39">39. Día 2 · Orquestar con handoffs</a>
+<a href="#l40">40. Día 3 · Usar cualquier LLM con el Agents SDK</a>
+<a href="#l41">41. Día 3 · Structured outputs con Pydantic</a>
+<a href="#l42">42. Día 3 · Guardrails, sandboxes y un adelanto de MCP</a>
+<a href="#l43">43. Día 4 · Planificar un agente de Deep Research</a>
+<a href="#l44">44. Día 4 · Agente de búsqueda web con hosted tools</a>
+<a href="#l45">45. Día 4 · Agentes planificador, redactor y de correo</a>
+<a href="#l46">46. Día 4 · Ejecutar el Deep Research completo</a>
+<a href="#l47">47. Día 5 · Convertir Deep Research en módulos Python</a>
+<a href="#l48">48. Día 5 · Interfaz Gradio para Deep Research</a>
+<a href="#l49">49. Día 5 · Desplegar Deep Research en Hugging Face Spaces</a>
+<h2>3. Semana 3</h2>
+<a href="#l50">50. Día 1 · Introducción a CrewAI: Crews, Flows y el framework abierto</a>
+<a href="#l51">51. Día 1 · Conceptos: agentes, tareas, crews y YAML</a>
+<a href="#l52">52. Día 1 · Instalar CrewAI con uv tool y añadir skills</a>
+<a href="#l53">53. Día 1 · Primer crew: crewai create crew y crewai run</a>
+<a href="#l54">54. Día 1 · Crew de debate: agentes y tareas en YAML</a>
+<a href="#l55">55. Día 1 · Conectar crew.py y main.py y ejecutar el debate</a>
+<a href="#l56">56. Día 2 · Los 5 pasos de un proyecto CrewAI, herramientas y contexto</a>
+<a href="#l57">57. Día 2 · Investigador financiero: YAML, context y herramientas</a>
+<a href="#l58">58. Día 2 · Añadir Serper y ejecutar el investigador financiero</a>
+<a href="#l59">59. Día 3 · Stock Picker: structured outputs, herramientas propias y memoria</a>
+<a href="#l60">60. Día 3 · Structured outputs Pydantic en el Stock Picker</a>
+<a href="#l61">61. Día 3 · Herramientas propias, memoria y proceso jerárquico</a>
+<a href="#l62">62. Día 4 · Agente programador con CrewAI: introducción e instalación de Docker</a>
+<a href="#l63">63. Día 4 · Herramientas sandbox propias para el agente programador</a>
+<a href="#l64">64. Día 4 · Ejecutar Python en un sandbox Docker</a>
+<a href="#l65">65. Día 5 · Equipo de ingeniería: definir los cuatro agentes</a>
+<a href="#l66">66. Día 5 · Tareas y crew.py del equipo, con Context7 MCP</a>
+<a href="#l67">67. Día 5 · Herramientas sandbox con uv y requisitos para el equipo</a>
+<a href="#l68">68. Día 5 · Ejecutar el equipo de ingeniería con varios modelos</a>
+<h2>4. Semana 4</h2>
+<a href="#l69">69. Día 1 · El ecosistema LangChain: las cuatro capas</a>
+<a href="#l70">70. Día 1 · LangChain Core: ChatOpenAI, invoke, stream y @tool</a>
+<a href="#l71">71. Día 1 · bind_tools y structured outputs: primer agente LangChain</a>
+<a href="#l72">72. Día 2 · LangGraph: grafos, estado, nodos, aristas y reducers</a>
+<a href="#l73">73. Día 2 · Primer grafo: nodos, aristas y herramientas</a>
+<a href="#l74">74. Día 2 · LangSmith, super-steps y checkpointers</a>
+<a href="#l75">75. Día 2 · Memoria y viaje en el tiempo: MemorySaver, SQLite y replay</a>
+<a href="#l76">76. Día 3 · create_agent: la forma fácil de crear agentes</a>
+<a href="#l77">77. Día 3 · Un agente sencillo con create_agent y herramientas</a>
+<a href="#l78">78. Día 3 · Memoria, structured outputs y middleware</a>
+<a href="#l79">79. Día 3 · Automatizar el navegador con Node y Playwright</a>
+<a href="#l80">80. Día 3 · Agente de investigación web con create_agent y Playwright MCP</a>
+<a href="#l81">81. Día 4 · Deep Agents: el harness para tareas largas</a>
+<a href="#l82">82. Día 4 · Skills: SKILL.md y progressive disclosure</a>
+<a href="#l83">83. Día 4 · Primer deep agent: ficheros y lista de tareas</a>
+<a href="#l84">84. Día 4 · Subagentes y la herramienta task</a>
+<a href="#l85">85. Día 4 · Skills en Deep Agents: un PowerPoint con SKILL.md</a>
+<a href="#l86">86. Día 5 · Sidekick: un compañero autónomo con create_agent</a>
+<a href="#l87">87. Día 5 · Preparación del Sidekick: herramientas, middleware y evaluador</a>
+<a href="#l88">88. Día 5 · Human in the loop: aprobar y rechazar</a>
+<a href="#l89">89. Día 5 · Dentro del módulo Sidekick</a>
+<a href="#l90">90. Día 5 · Ejecutar el Sidekick en tareas reales</a>
+<a href="#l91">91. Día 5 · Interfaz Gradio del Sidekick y cierre</a>
+<h2>5. Semana 5</h2>
+<a href="#l92">92. Día 1 · Introducción a Google ADK</a>
+<a href="#l93">93. Día 1 · Primer agente con Google ADK y herramientas</a>
+<a href="#l94">94. Día 1 · Bucle de agente ADK con MCP y panel ADK Web</a>
+<a href="#l95">95. Día 1 · El protocolo A2A: agent cards y demo</a>
+<a href="#l96">96. Día 2 · Strands Agents de AWS</a>
+<a href="#l97">97. Día 2 · Pydantic AI y structured outputs</a>
+<a href="#l98">98. Día 2 · Ejecutar el agente Pydantic AI y cierre</a>
+<a href="#l99">99. Día 3 · Microsoft Agent Framework, AutoGen y Semantic Kernel</a>
+<a href="#l100">100. Día 3 · Lab con Microsoft Agent Framework</a>
+<a href="#l101">101. Día 3 · Introducción a Agno</a>
+<a href="#l102">102. Día 3 · Agente con Agno: herramientas, MCP y bucle</a>
+<a href="#l103">103. Día 4 · Introducción a Mastra, el framework nativo en TypeScript</a>
+<a href="#l104">104. Día 4 · Agentes en TypeScript con Mastra: herramientas y MCP</a>
+<a href="#l105">105. Día 4 · Bucle de agente en Mastra y Mastra Studio</a>
+<a href="#l106">106. Día 5 · Proyecto Agent Loop: arquitectura multi-framework</a>
+<a href="#l107">107. Día 5 · Dentro del Agent Loop: orquestador, QA y CSS</a>
+<a href="#l108">108. Día 5 · Ejecutar el bucle: seis frameworks construyen en paralelo</a>
+<h2>6. Semana 6 - MCP</h2>
+<a href="#l109">109. Día 1 · Bienvenida a la semana MCP: frameworks y agent harness</a>
+<a href="#l110">110. Día 1 · ¿Qué es MCP? Arquitectura host, cliente y servidor</a>
+<a href="#l111">111. Día 1 · Cómo funciona MCP: servidores locales y remotos</a>
+<a href="#l112">112. Día 1 · Mecanismos de transporte MCP y parámetros</a>
+<a href="#l113">113. Día 1 · Primer lab MCP: Fetch, Playwright y Filesystem</a>
+<a href="#l114">114. Día 1 · Un agente que navega la web con MCP y trazas</a>
+<a href="#l115">115. Día 2 · Repaso de MCP antes de crear tu propio servidor</a>
+<a href="#l116">116. Día 2 · Por qué crear tu propio servidor MCP (y cuándo no)</a>
+<a href="#l117">117. Día 2 · Marketplaces MCP y un servidor con FastMCP</a>
+<a href="#l118">118. Día 2 · Ejecutar y usar tu servidor MCP desde un agente</a>
+<a href="#l119">119. Día 3 · Context engineering con servidores MCP</a>
+<a href="#l120">120. Día 3 · Memoria a largo plazo y búsqueda web con MCP</a>
+<a href="#l121">121. Día 3 · RAG agéntico con el servidor MCP de Qdrant</a>
+<a href="#l122">122. Día 3 · Datos de mercado por MCP y progressive disclosure</a>
+<a href="#l123">123. Día 4 · Proyecto final: un parqué de traders autónomos</a>
+<a href="#l124">124. Día 4 · Arquitectura: agentes trader e investigador</a>
+<a href="#l125">125. Día 4 · Conectar servidores MCP y el investigador como herramienta</a>
+<a href="#l126">126. Día 4 · Orquestar el parqué y abrir el panel Gradio</a>
+<a href="#l127">127. Día 5 · Observabilidad, evaluación y feedback para los traders</a>
+<a href="#l128">128. Día 5 · Publicar la app: backend FastAPI y front React</a>
+<a href="#l129">129. Día 5 · Revisar trazas y reto final del parqué</a>
+<a href="#l130">130. Día 5 · Elegir framework y 10 cosas que sí importan</a>
+<a href="#l131">131. Día 5 · Cierre del curso</a>
+<a href="#l132">132. Lección extra: tus enlaces exclusivos (artículo)</a>
+</nav>
+<main>
+<h1>AI Engineer Agentic Track: The Complete Agent &amp; MCP Course</h1>
+<p class="sub">Resumen de cada lección, en el orden y con la estructura del curso (Udemy Business, instructor Ed Donner), a partir de los subtítulos automáticos en inglés. 132 lecciones; el curso no incluye cuestionarios.</p>
+
+<div class="sec">Sección 1 · Semana 1</div>
+
+<article id="l1"><h2>1. Día 1 · Tu primer agente autónomo con n8n (demo sin código)</h2>
+<ul>
+<li>Demo opcional en <b>n8n</b> (low-code/no-code, prueba gratuita de dos semanas); el curso construirá agentes con código.</li>
+<li>Definición que se repetirá: un agente es <b>un LLM en un bucle con herramientas para lograr un objetivo</b>.</li>
+<li>Flujo: disparador de chat → nodo <b>AI Agent</b> con modelo (OpenAI GPT-5.4 Mini; también Gemini u OpenRouter), memoria simple y herramientas.</li>
+<li>Herramienta <b>MarketStack</b> para consultar cotizaciones (gratis con un límite de consultas al mes).</li>
+<li>Dos herramientas de <b>Google Sheets</b>: leer la cartera y añadir operaciones en una hoja «Investments» (Amazon y Apple).</li>
+<li>El agente valora la cartera y decide por sí mismo añadir SPY y luego BND (algo defensivo) en la hoja; no compra acciones reales.</li>
+<li>Recomienda dedicar al menos 20 minutos a experimentar con otras integraciones.</li>
+</ul>
+<p><b>Enlaces:</b></p><ul><li><a href="https://github.com/ed-donner/agents">Github link</a></li><li><a href="https://edwarddonner.com/2025/04/21/the-complete-agentic-ai-engineering-course/">Course Resources</a></li></ul>
+</article>
+
+<article id="l2"><h2>2. Día 1 · Hoja de ruta: 6 semanas y 8 proyectos</h2>
+<ul>
+<li>El curso combina teoría (patrones, arquitecturas, MCP), frameworks de agentes y proyectos comerciales reales.</li>
+<li><b>S1</b> fundamentos y un gemelo digital desplegado; <b>S2</b> OpenAI Agents SDK (representante de ventas y deep research); <b>S3</b> CrewAI (stock picker y equipo de ingeniería).</li>
+<li><b>S4</b> LangGraph y el proyecto Sidekick; <b>S5</b> (nueva, sustituye a AutoGen) repaso rápido de Google ADK + A2A, AWS Strands y otros en Python y TypeScript, con el proyecto Agent Loop.</li>
+<li><b>S6</b> Model Context Protocol y el proyecto final de operadores de bolsa (Equity Traders).</li>
+<li>Orden recomendado; como atajo, semanas 1, 2 y 6 (la 6 exige dominar el OpenAI Agents SDK).</li>
+<li>Instructor: <b>Ed Donner</b>, cofundador y CTO de Nebula.io, antes managing director en J.P. Morgan y fundador de la startup Untapt.</li>
+<li>Dirigido sobre todo a quien programa en Python o conoce LLM; los principiantes tienen guías en la carpeta <code>guides</code> y otros cursos como paso previo.</li>
+<li>Este curso trata de <b>construir</b> agentes; AI Coder trata de <b>usar</b> agentes de programación.</li>
+</ul>
+</article>
+
+<article id="l3"><h2>3. Tu camino para ser un AI Engineer competente</h2>
+<ul>
+<li>Seis cursos: <b>AI Builder</b> (agentes y voz con n8n y ElevenLabs), <b>AI Coder</b> (Claude Code y agentes de programación), <b>AI Leader</b> (negocio) y la trilogía <b>AI Engineer</b> (Core, Agentic y Production).</li>
+<li>Se complementan con poco solapamiento; Core cubre LLM, APIs, modelos abiertos, RAG y fine-tuning; Production, despliegue a escala en AWS, GCP y Azure.</li>
+<li>Los tres primeros sirven a público amplio; Core y Agentic a perfiles técnicos o que quieren serlo; Production a técnicos o a quien completó los anteriores.</li>
+<li>Pueden hacerse en cualquier orden, aunque el natural es del 1 al 6.</li>
+<li>La última lección del curso es un documento con el resumen y enlaces con ofertas.</li>
+</ul>
+</article>
+
+<article id="l4"><h2>4. Día 1 · Preparación del entorno: UV, claves API, costes y repo</h2>
+<ul>
+<li>La instalación puede ser frustrante; el instructor ofrece ayuda, FAQ y guías de resolución de problemas.</li>
+<li>Se usa <b>uv</b>, gestor de paquetes Python rápido y fiable.</li>
+<li>Con OpenAI el gasto total estimado es <b>menor de 5 $</b>; hay alternativas gratuitas o baratas (Claude, Gemini, OpenRouter, DeepSeek, Ollama) descritas en la <b>guía 9</b>. Los datos de mercado en tiempo real serían opcionales y más caros.</li>
+<li>Tres ideas: usar los recursos (web, repo, labs actualizados), tener paciencia al depurar y combinar los sombreros de ingeniero y de científico de datos (experimentar e iterar).</li>
+<li>Errores típicos: escribir mal <code>OPENAI_API_KEY</code> en el <code>.env</code>.</li>
+<li>Repo: <code>github.com/ed-donner/agents</code>, con una carpeta por semana, <code>guides</code> y un README con instrucciones para Windows, Mac y Linux.</li>
+<li>Cinco pasos: instalar Cursor, clonar el repo, <code>uv sync</code>, configurar la API y crear el <code>.env</code> y lanzar.</li>
+</ul>
+</article>
+
+<article id="l5"><h2>5. Día 1 · Windows: instalar Cursor y Git, clonar el repo y ejecutar UV</h2>
+<ul>
+<li>Cuatro trampas: permisos para ejecutar scripts, antivirus/VPN/firewall, <b>límite de 260 caracteres</b> en rutas y Microsoft Build Tools (necesario antes de la semana de CrewAI).</li>
+<li>Instalar <b>Cursor</b> desde cursor.com (plan Hobby gratuito; VS Code también vale).</li>
+<li>Terminal con Ctrl+<code>; comprobar </code>git --version` e instalar Git si falta.</li>
+<li>Crear/entrar en la carpeta <code>projects</code> y clonar el repo; abrir en Cursor la carpeta <b>agents</b> (no <code>projects</code>).</li>
+<li>Instalar las extensiones <b>Python</b> (de Anysphere) y <b>Jupyter</b>.</li>
+<li>Instalar uv, comprobar <code>uv --version</code>, <code>uv self update</code> y ejecutar <code>uv sync</code>, que instala Python y dependencias en <code>.venv</code>.</li>
+<li>Si hay errores, ver la pregunta 11 de la FAQ (p. ej., seguridad corporativa).</li>
+</ul>
+</article>
+
+<article id="l6"><h2>6. Día 1 · Mac: instalar Cursor y Git, clonar el repo y ejecutar UV</h2>
+<ul>
+<li>Si no se ha programado en el Mac, instalar las <b>Xcode Developer Tools</b>; vigilar antivirus, VPN y firewall.</li>
+<li>Instalar <b>Cursor</b> (plan Hobby gratuito; VS Code también sirve).</li>
+<li>Terminal con Control+<code>; Git viene instalado (</code>git --version`).</li>
+<li>Crear <code>~/projects</code>, clonar el repo (hay un comando alternativo sin todo el historial) y abrir la carpeta <b>agents</b>.</li>
+<li>Instalar las extensiones <b>Python</b> y <b>Jupyter</b>.</li>
+<li>Instalar uv (puede requerir reiniciar terminal o Cursor), <code>uv self update</code> y <code>uv sync</code> en la raíz del proyecto; crea <code>.venv</code>.</li>
+<li>Errores de uv: pregunta 11 de la FAQ.</li>
+</ul>
+</article>
+
+<article id="l7"><h2>7. Día 1 · Clave de OpenAI y fichero .env para el primer lab</h2>
+<ul>
+<li>La <b>API de OpenAI</b> es distinta de ChatGPT; alternativas en la guía 9.</li>
+<li>En platform.openai.com: crear organización, añadir saldo (<b>mínimo 5 $</b>) y crear una *secret key* en el proyecto por defecto con permisos «All»; solo se puede copiar al crearla.</li>
+<li>Crear un fichero llamado exactamente <b><code>.env</code></b> en la raíz con <code>OPENAI_API_KEY=...</code> (para Google, <code>GOOGLE_API_KEY</code> y <code>GEMINI_API_KEY</code>).</li>
+<li>Cursor lo marca como ignorado para no enviarlo a la IA. <b>Guardar el fichero</b> (Ctrl/Cmd+S).</li>
+<li>En el notebook del lab 1 (<code>1_foundations</code>) seleccionar el kernel <code>.venv</code> y ejecutar las celdas en orden.</li>
+<li><code>load_dotenv</code> debe devolver <code>True</code>; comprobar que la clave empieza por <code>sk-proj-</code> y crear el cliente <code>OpenAI</code>.</li>
+<li>Errores de importación o <code>NameError</code>: preguntas 4, 5 y 25 de la FAQ.</li>
+</ul>
+</article>
+
+<article id="l8"><h2>8. Día 1 · Primera llamada a la API de OpenAI y encadenado de llamadas</h2>
+<ul>
+<li>Los mensajes son una <b>lista de diccionarios</b> con <code>role</code> y <code>content</code>.</li>
+<li>Llamada con <code>openai.chat.completions.create(model=..., messages=...)</code> (GPT-5.4 nano) y lectura de <code>response.choices[0].message.content</code>.</li>
+<li><b>Encadenado:</b> un LLM propone una pregunta difícil de CI, otro la responde (GPT-5.4 mini) y un tercero (GPT-5.4) evalúa la respuesta: correcta con un matiz.</li>
+<li>Es el primer paso hacia la IA agéntica: la salida de una llamada alimenta la siguiente.</li>
+<li>Se puede pedir explicaciones al agente de Cursor (Cmd/Ctrl+L).</li>
+<li><b>Ejercicio:</b> tres llamadas encadenadas: elegir un sector para IA agéntica, un problema de ese sector y una solución agéntica; opcionalmente aportarlo en <code>community_contributions</code> con un PR.</li>
+</ul>
+</article>
+
+<article id="l9"><h2>9. Día 2 · ¿Qué es un agente de IA? Workflows frente a agentes</h2>
+<ul>
+<li>No hay definición única; tres razonables: (1) sistemas que hacen trabajo por ti de forma independiente (OpenAI, p. ej. Operator); (2) un sistema donde <b>el LLM controla el flujo</b> (Anthropic, Hugging Face, principios de 2025); (3) <b>un LLM con herramientas en bucle para lograr un objetivo</b> (consolidada por Simon Willison a finales de 2025), la adoptada.</li>
+<li>Un LLM solo genera tokens; <b>el agente es nuestro código</b> que interpreta esa salida y actúa.</li>
+<li>Según *Building Effective Agents* de Anthropic (2024), ambos son <b>sistemas agénticos</b>: *workflows* (caminos predefinidos y comprobables, aunque un LLM decida bifurcaciones) y *agents* (el LLM decide de forma abierta qué hacer).</li>
+<li>Ejemplos: deep research (workflow); ChatGPT Agent/Operator, Claude Code y Codex (agentes). Hay zonas grises.</li>
+<li>En producción comercial suele preferirse el estilo workflow por ser repetible y comprobable.</li>
+<li>Se construirá un workflow de deep research (semana 2) y un agente, Sidekick (semana 4).</li>
+</ul>
+</article>
+
+<article id="l10"><h2>10. Día 2 · Patrones de diseño: encadenado, enrutado, orquestador…</h2>
+<ul>
+<li>Anthropic propone cinco patrones de workflow y uno de agente; son <b>orientativos</b>, no normas rígidas.</li>
+<li><b>Prompt chaining:</b> dividir una tarea en llamadas sucesivas, con controles opcionales en código.</li>
+<li><b>Routing:</b> un LLM clasifica la entrada y la deriva a prompts especializados (p. ej., soporte técnico, comercial u otro).</li>
+<li><b>Parallelization:</b> el código reparte subtareas independientes a varios LLM y agrega los resultados.</li>
+<li><b>Orchestrator-worker:</b> como el anterior, pero <b>un LLM decide</b> cómo dividir la tarea y cómo sintetizar.</li>
+<li><b>Evaluator-optimizer</b> (LLM como juez): un LLM genera y otro acepta o rechaza y devuelve.</li>
+<li><b>Agente:</b> bucle abierto con entrada humana, acciones sobre un entorno y feedback hasta lograr el objetivo.</li>
+</ul>
+</article>
+
+<article id="l11"><h2>11. Día 2 · Riesgos, guardrails, evals y trampas que evitar</h2>
+<ul>
+<li>Gran riesgo: <b>imprevisibilidad</b> de caminos, salidas y costes.</li>
+<li>Mitigación 1: <b>monitorización</b> con observabilidad (trazas) y <b>evals</b>, sobre todo contra el objetivo de negocio (leads, ingresos) y también con LLM como juez.</li>
+<li>Mitigación 2: <b>guardrails</b>, comprobaciones sobre entradas y salidas para mantener el comportamiento dentro de límites.</li>
+<li><b>Trampa 1:</b> querer «un agente» sin problema de negocio; los LLM generan contenido creíble, no necesariamente correcto, así que hay que medir el éxito. Ejemplo: el «agente de cultura» cuyo problema real era la rotación de personal.</li>
+<li><b>Trampa 2: antropomorfizar</b> y empezar dibujando roles de agentes; hay que empezar simple (un LLM, un prompt, un objetivo), medir y dividir solo si mejora la métrica.</li>
+<li>Como ingeniero de IA no vale culpar a las alucinaciones: hay que programar contra ellas.</li>
+<li>«Agentic engineer» es ambiguo: quien programa con agentes o quien construye agentes; conviene ser explícito.</li>
+</ul>
+</article>
+
+<article id="l12"><h2>12. Día 3 · Proveedores de LLM: OpenAI, Claude, Gemini, Ollama, Groq</h2>
+<ul>
+<li>Se puede hacer todo el curso con modelos gratuitos, con más iteración y pasos más pequeños.</li>
+<li>Tres tamaños por proveedor: OpenAI (GPT 5.4 nano, 5.4 mini, 5.5), Anthropic (Haiku, Sonnet, Opus) y Google (Gemini Flash-Lite, Flash, Pro).</li>
+<li><b>DeepSeek:</b> popular por sus grandes modelos abiertos.</li>
+<li><b>Groq</b> (con q) es un proveedor de inferencia rápida de modelos abiertos; <b>Grok</b> (con k) es el LLM de xAI.</li>
+<li><b>Ollama:</b> ejecuta modelos abiertos pequeños en local.</li>
+<li><b>OpenRouter:</b> una sola clave y cuenta para enrutar a muchos proveedores, con un pequeño margen (en torno al 5,5 %).</li>
+<li><b>artificialanalysis.ai</b> compara inteligencia, velocidad y coste; los benchmarks, con cautela.</li>
+</ul>
+</article>
+
+<article id="l13"><h2>13. Día 3 · Configurar varias claves API y generar la pregunta</h2>
+<ul>
+<li>Lab 2: ejecutar y modificar el código ya escrito; objetivos: practicar <code>chat.completions.create</code> y probar patrones agénticos.</li>
+<li>Claves opcionales en <code>.env</code> (p. ej., <code>ANTHROPIC_API_KEY</code>); si solo se añade una, OpenRouter. Guardar el fichero.</li>
+<li>Una celda comprueba que cada clave existe y muestra su prefijo.</li>
+<li>Se pide a un LLM (GPT 5.5, o mini para ahorrar) <b>una pregunta matizada</b> que sirva para evaluar la inteligencia de otros, con respuesta corta y sin acertijos matemáticos.</li>
+<li>La pregunta obtenida: qué virtud humana puede volverse vicio si se optimiza en exceso, y por qué, en dos frases como máximo.</li>
+</ul>
+</article>
+
+<article id="l14"><h2>14. Día 3 · Llamar a 8 LLM con la API compatible con OpenAI</h2>
+<ul>
+<li>Todos los proveedores (y Ollama en localhost) ofrecen un <b>endpoint compatible con OpenAI</b> (guía 9).</li>
+<li>Se usa el mismo cliente <code>OpenAI</code> cambiando <code>base_url</code> y <code>api_key</code>.</li>
+<li>Se guardan listas <code>competitors</code> y <code>answers</code>; parámetro opcional <code>reasoning_effort</code>.</li>
+<li>Participantes: GPT 5.4 nano, Claude Sonnet 4.6, Gemini 3.1 Flash-Lite, DeepSeek v4, <b>gpt-oss-120b en Groq</b> y <b>Kimi K2.6 en OpenRouter</b> (tardó 37 s).</li>
+<li>Respuestas: disciplina/rigidez, escrupulosidad/perfeccionismo, frugalidad/tacañería, humildad/anulación y honestidad/crueldad.</li>
+</ul>
+</article>
+
+<article id="l15"><h2>15. Día 3 · Instalar Ollama y ejecutar LLM locales</h2>
+<ul>
+<li>Opcional (requiere buena máquina); instalar desde ollama.com.</li>
+<li>Elegir modelos de unos <b>3 GB o menos</b>; evitar Llama 3.3 (43 GB) y Llama 4. Los acabados en «cloud» se ejecutan en la nube.</li>
+<li>Comandos: <code>ollama ls</code>, <code>serve</code>, <code>pull</code>, <code>rm</code>; en Jupyter, <code>!</code> ejecuta comandos de terminal.</li>
+<li>Servidor en <code>localhost:11434</code> (y <code>/v1/models</code>).</li>
+<li>Se ejecutan <b>Llama 3.2</b> pequeño (respuesta correcta pero genérica), <b>gpt-oss 20B</b> (23 s) y <b>Gemma 4</b> (25 s) como noveno competidor.</li>
+<li>Resultado: respuestas «en paralelo» de nueve modelos a una pregunta generada por un LLM.</li>
+</ul>
+</article>
+
+<article id="l16"><h2>16. Día 3 · LLM como juez para clasificar varios modelos</h2>
+<ul>
+<li>Trucos Python: <code>zip</code> para recorrer dos listas a la vez y <code>enumerate</code> para índice y valor.</li>
+<li>Las respuestas se <b>anonimizan</b> («competidor 1…9») para evitar sesgos.</li>
+<li>El juez, un modelo no usado antes (<b>Grok 4.3</b>; más barato, Grok 4.1 fast), devuelve el ranking en <b>JSON</b>, que el código mapea a nombres.</li>
+<li>Ganó <b>Kimi K2.6</b>, seguido de Claude Sonnet 4.6 y Gemini Flash-Lite; último, Llama 3.2 1B.</li>
+<li><b>Ejercicio:</b> identificar qué patrones se usaron (probablemente un híbrido de dos), añadir otro y enviar PR.</li>
+<li>Uso comercial: repartir una petición a varios LLM y escoger la mejor mejora calidad y resiliencia.</li>
+</ul>
+</article>
+
+<article id="l17"><h2>17. Día 4 · El panorama de agentes: frameworks, runtimes y constructores</h2>
+<ul>
+<li>El campo está sobrevalorado e inmaduro. Cuatro categorías: <b>AI builders</b> (n8n, ElevenLabs, OpenAI Agent Builder, CrewAI Studio), <b>productos con agentes</b> (Claude Code, Cowork, OpenClaw, Claude Design), <b>runtimes</b> (AWS Lambda; Bedrock AgentCore, Claude Managed Agents, Vertex AI Agent Engine) y <b>frameworks</b>.</li>
+<li>Un framework abstrae lo repetitivo: <b>orquestación</b>, <b>llamada a herramientas</b> (con MCP) y <b>structured outputs</b>, y suele traer el bucle de agente.</li>
+<li>Ligeros: OpenAI Agents SDK (favorito del instructor), Google ADK, AWS Strands Agents.</li>
+<li>Más opinados: <b>CrewAI</b> (con «pilas incluidas») y <b>LangGraph/LangChain</b> (muy usado en empresa).</li>
+<li>También <b>sin framework</b>, como recomienda Anthropic para empezar; así se hará esta semana.</li>
+<li>La elección de framework importa menos de lo que se cree: depende de las habilidades del equipo y del gusto.</li>
+</ul>
+</article>
+
+<article id="l18"><h2>18. Día 4 · Cómo funciona de verdad la llamada a herramientas</h2>
+<ul>
+<li>Parece que el LLM ejecuta funciones en tu máquina, pero <b>solo genera tokens</b>.</li>
+<li>En realidad: el software llama al LLM, este pide usar una herramienta, <b>nuestro código la ejecuta</b> y vuelve a llamar al LLM con el resultado.</li>
+<li>Demostración en ChatGPT solo con prompting: ante «cuánto cuesta ir a París» responde <code>get ticket price Paris</code>.</li>
+<li>Lo valioso del LLM es entender la intención en lenguaje natural y convertirla en una acción concreta.</li>
+<li>Con «muévete norte/este/sur/oeste» se ve que la <b>autonomía</b> es prompting más interpretación de la salida.</li>
+<li>El bucle de agente también es nuestro software llamando repetidamente al LLM.</li>
+</ul>
+</article>
+
+<article id="l19"><h2>19. Día 4 · Empezar el gemelo digital: leer un PDF y system prompts</h2>
+<ul>
+<li>Lab 3 (dos días): construir a mano un bucle de agente, sin framework.</li>
+<li>En la carpeta <code>twin</code>: <code>linkedin.pdf</code> (perfil o CV, <b>nombres en minúsculas</b> porque el despliegue en Linux distingue mayúsculas) y <code>summary.txt</code> personalizado.</li>
+<li>Se usan <b>Gradio</b> y <b>pypdf</b>; el texto extraído, desordenado, lo interpreta bien el LLM.</li>
+<li>Conceptos: <b>system prompt</b> (marco y rol), <b>historial de conversación</b> (alternancia usuario/asistente) y la <b>ilusión de memoria</b> (cada llamada es sin estado y se reenvía todo, pagando esos tokens).</li>
+<li>Pruebas con GPT 5.4 nano: tono sarcástico; sin historial no sabe tu nombre, con él sí.</li>
+</ul>
+</article>
+
+<article id="l20"><h2>20. Día 4 · Interfaz de chat con Gradio y primera herramienta</h2>
+<ul>
+<li><b>System prompt</b> con secciones Markdown (rol, contexto con resumen y LinkedIn, reglas); si no sabe algo, no inventa.</li>
+<li>Función <code>chat(message, history)</code> que compone los mensajes y llama a GPT 5.4 mini/nano; algunos proveedores (p. ej. Groq) exigen limpiar <code>history</code> dejando solo rol y contenido.</li>
+<li><b>Gradio</b> monta el chat con solo pasar la función callback (demos «bananas» y «you said…»).</li>
+<li>Instrucciones contradictorias (queso frente a «solo carrera») obligan a experimentar.</li>
+<li>Primera herramienta: <code>record_email_tool</code>, que añade el email a <code>emails.txt</code>.</li>
+<li>Paso 1 de tool calling: <b>describirla en JSON</b> (nombre, descripción, parámetros); en el fondo todo son «prompts, JSON e if».</li>
+</ul>
+</article>
+
+<article id="l21"><h2>21. Día 4 · Construir el bucle de agente desde cero con while</h2>
+<ul>
+<li>Se pasa <code>tools</code> a la llamada; si <code>finish_reason == "tool_calls"</code>, nuestro código lee los argumentos, <b>ejecuta la función</b> y devuelve el resultado con su <code>tool_call_id</code> en una segunda llamada.</li>
+<li>La versión ingenua falla al pedir guardar tres emails (solo contempla una llamada).</li>
+<li>Arreglo: un <code>for</code> sobre las llamadas y cambiar el <b><code>if</code> por <code>while</code></b>: ese es el bucle de agente.</li>
+<li>Con ello registra los tres emails.</li>
+<li><b>Ejercicios:</b> añadir un LLM evaluador (guardrail) para limitar las respuestas a temas laborales, y aplicar el asistente con herramientas al propio negocio.</li>
+<li>Los frameworks abstraen este «scaffolding» (harness).</li>
+</ul>
+</article>
+
+<article id="l22"><h2>22. Día 5 · Context engineering: memoria, herramientas y RAG</h2>
+<ul>
+<li>Repaso del panorama, las herramientas y el bucle de agente.</li>
+<li><b>Context engineering</b> (popularizado por Phil Schmid, Karpathy y Willison) sustituye al prompt engineering: decidir todo lo que entra en el contexto y cómo interpretar la salida.</li>
+<li>Componentes: system prompt/instrucciones, prompt de usuario, <b>herramientas</b>, <b>structured output</b>, <b>RAG</b> (o RAG agéntico mediante herramientas), <b>memoria a corto plazo</b> (historial y estado) y <b>a largo plazo</b> (info de conversaciones previas, vía herramientas o RAG).</li>
+<li>Los conceptos se solapan y no son una receta.</li>
+<li>Método: conjunto de pruebas, métrica y experimentación.</li>
+</ul>
+</article>
+
+<article id="l23"><h2>23. Día 5 · Herramientas del gemelo con notificaciones Pushover</h2>
+<ul>
+<li><b>Pushover</b> (gratis el primer mes) envía notificaciones al móvil; claves de usuario (U…) y de aplicación (A…) en <code>.env</code> como <code>PUSHOVER_USER</code> y <code>PUSHOVER_TOKEN</code>. Alternativa: escribir a fichero.</li>
+<li>Función de envío con <code>requests.post</code>.</li>
+<li>Dos herramientas: <code>record_user_details</code> (email obligatorio, nombre y notas) y <code>record_unknown_question</code> (para saber qué falta en el contexto).</li>
+<li>JSON escrito a mano; los modelos pequeños pueden requerir descripciones más enfáticas («usa siempre…»).</li>
+<li>Los frameworks generarán este JSON automáticamente.</li>
+</ul>
+</article>
+
+<article id="l24"><h2>24. Día 5 · Gestionar varias llamadas a herramientas con globals</h2>
+<ul>
+<li><code>handle_tool_calls</code> recorre las llamadas, obtiene nombre y argumentos y devuelve los resultados.</li>
+<li>Primera versión: cadena de <code>if</code> por nombre.</li>
+<li>Versión elegante: <code>globals()</code> para buscar la función por su nombre.</li>
+<li><b>No es seguro</b>: el LLM podría invocar cualquier función global; en la versión desplegada se hará de forma segura.</li>
+</ul>
+</article>
+
+<article id="l25"><h2>25. Día 5 · Bucle de agente del gemelo y prueba en Gradio</h2>
+<ul>
+<li>Carga LinkedIn y resumen; el system prompt reformula en positivo la regla sobre temas ajenos y repite cuándo usar la herramienta de preguntas sin respuesta.</li>
+<li>La función <code>chat</code> usa GPT 5.4 mini con herramientas dentro de un <b><code>while</code></b> y añade el mensaje y los resultados (<code>extend</code>).</li>
+<li>Pruebas: responde sobre habilidades; ante «músico favorito» notifica la pregunta desconocida; al dar un email lo registra y avisa por push.</li>
+</ul>
+</article>
+
+<article id="l26"><h2>26. Día 5 · Refactorizar el gemelo en módulos Python</h2>
+<ul>
+<li>Primero experimentar en notebooks; después pasar a módulos.</li>
+<li>Carpeta <code>twin</code>: <b><code>context.py</code></b> (LinkedIn, resumen y <code>TWIN_SYSTEM_PROMPT</code>), <b><code>tools.py</code></b> (push, funciones, JSON, manejo de llamadas y un <code>tool_map</code> más seguro que <code>globals</code>), <b><code>styles.py</code></b> (CSS hecho con Claude Code) y <b><code>app.py</code></b> (app Gradio con ejemplos).</li>
+<li>Convendría añadir tests unitarios (no hechos).</li>
+<li>Ejecución con <code>uv run app.py</code>; prueba correcta de chat, habilidades y registro de email.</li>
+<li>Pulir la interfaz para que no parezca genérica.</li>
+</ul>
+</article>
+
+<article id="l27"><h2>27. Día 5 · Desplegar el gemelo en Hugging Face Spaces</h2>
+<ul>
+<li>Cuenta en huggingface.co y token <b>con permiso de escritura</b>.</li>
+<li><code>uvx hf auth login --token ...</code> y verificar con <code>uvx hf auth whoami</code>; guardar <code>HF_TOKEN</code> en <code>.env</code>.</li>
+<li>En <code>twin</code>: <code>uv run gradio deploy</code>, aceptando los valores por defecto (hardware CPU Basic gratuito; sin GitHub Action).</li>
+<li>El repo es público: <b>nunca subir <code>.env</code></b>; añadir como *secrets* <code>OPENAI_API_KEY</code>, <code>PUSHOVER_USER</code> y <code>PUSHOVER_TOKEN</code> y reiniciar el Space.</li>
+<li>El Space se duerme sin uso, puede incrustarse en una web y borrarse; para empezar de cero, borrar el README generado.</li>
+<li><b>Ejercicios:</b> limitar coste y tasa, enriquecer contexto, añadir herramientas, evaluador/guardrail, RAG o RAG agéntico.</li>
+</ul>
+</article>
+
+<article id="l28"><h2>28. Día 5 · Bucle de agente visible con checklist, como Claude Code</h2>
+<ul>
+<li>Lab extra: interfaz de terminal (librería <b>rich</b>) y herramientas de lista de tareas.</li>
+<li>Funciones <code>create_checklist</code> y <code>mark_complete</code> con su JSON y el mismo bucle <code>while</code>.</li>
+<li>Dar estas herramientas hace que el modelo <b>planifique</b> y dedique más a la tarea, con mejores resultados.</li>
+<li>Con GPT 5.5 resuelve el problema de los trenes Boston–Nueva York (4:06 p. m.) tachando pasos.</li>
+<li><b>Ejercicio:</b> cambiar el acertijo y programarlo desde cero.</li>
+<li>Cierre de la semana 1; pide valorar el curso.</li>
+</ul>
+</article>
+
+<div class="sec">Sección 2 · Semana 2</div>
+
+<article id="l29"><h2>29. Día 1 · Introducción al OpenAI Agents SDK y asyncio</h2>
+<ul>
+<li>Framework <b>abierto</b>, válido con casi cualquier modelo, en Python y TypeScript; pocas abstracciones; sucesor de Swarm.</li>
+<li>Reglas mínimas de async: definir con <code>async def</code> y llamar con <code>await</code>.</li>
+<li>Una <b>corrutina</b> no se ejecuta al llamarla: <code>await</code> la programa en el <b>event loop</b>.</li>
+<li>Es <b>multitarea cooperativa</b>: solo se ejecuta una a la vez y cede el control en cada <code>await</code>.</li>
+<li>Para concurrencia, <code>asyncio.gather</code>.</li>
+<li>Ideal para trabajo limitado por E/S (LLM) y muy ligero; para trabajo de CPU, multihilo o multiproceso.</li>
+</ul>
+</article>
+
+<article id="l30"><h2>30. Día 1 · Conceptos del Agents SDK: Agent, trace y Runner.run</h2>
+<ul>
+<li>Framework ligero con poca «magia»; lo más opinado: handoffs, guardrails y novedades como sandboxes y hosted MCP.</li>
+<li><b>Agent:</b> modelo + instrucciones + herramientas; empezar con un solo agente.</li>
+<li>Colaboración entre agentes: <b>agents as tools</b> (preferido por el instructor) y <b>handoffs</b>.</li>
+<li><b>Guardrails</b> para controlar entradas y salidas.</li>
+<li>Uso en tres pasos: crear el <code>Agent</code>, opcionalmente <code>with trace</code>, y <code>Runner.run</code>, que ejecuta el bucle de un turno de aplicación.</li>
+<li>Sobre agentes de programación: mandar tú, instrucciones precisas y APIs actuales, respuestas concisas, trabajo incremental, exigir evidencias y no enviar PR puramente «vibe coded».</li>
+</ul>
+</article>
+
+<article id="l31"><h2>31. Día 1 · Primer agente: Runner y trazas</h2>
+<ul>
+<li>El paquete es <b><code>openai-agents</code></b> (importar desde <code>agents</code>); no instalar <code>agents</code>, que es otro paquete antiguo.</li>
+<li><code>Agent(name, instructions, model)</code>; <code>await Runner.run(agent, tarea)</code>; sin <code>await</code> devuelve una corrutina.</li>
+<li><code>result.final_output</code> y <code>result.to_input_list()</code>.</li>
+<li><b>Trazas</b> en platform.openai.com/traces: gratuitas, sirven con cualquier modelo si hay clave de OpenAI; desactivables o sustituibles (MLflow, Langfuse, trazador propio en la semana 6).</li>
+<li><b>Streaming</b> con <code>Runner.run_streamed</code> y <code>async for</code> sobre <code>stream_events()</code>.</li>
+</ul>
+</article>
+
+<article id="l32"><h2>32. Día 1 · Herramientas con el decorador function_tool</h2>
+<ul>
+<li>Función de push (Pushover) con <b>docstring y type hints</b> y decorada con <code>@function_tool</code>.</li>
+<li>Se convierte en un objeto <code>FunctionTool</code> con nombre, descripción y <code>params_json_schema</code>: <b>sin JSON a mano</b>.</li>
+<li>Agente «Notifier» con <code>tools=[push_tool]</code>; notifica «ha llegado la pizza».</li>
+<li>La traza muestra la llamada a la API, la herramienta y su respuesta (estado 200).</li>
+<li>Mirar siempre los prompts reales en las trazas y no antropomorfizar; iterar.</li>
+</ul>
+</article>
+
+<article id="l33"><h2>33. Día 1 · Memoria con sesiones y SQLiteSession</h2>
+<ul>
+<li>Cada <code>Runner.run</code> empieza de cero (no recuerda tu nombre).</li>
+<li>Opción 1: pasar la lista completa (<code>to_input_list()</code> + nuevo mensaje) y persistirla donde se quiera.</li>
+<li>Opción 2: <b><code>SQLiteSession(id)</code></b>, en memoria o en fichero, pasando <code>session=</code>.</li>
+<li>«Memoria» es solo guardar el historial.</li>
+<li>La ventana de contexto rara vez se llena en conversaciones normales; en programación agéntica, truncar o <b>compactar</b>.</li>
+</ul>
+</article>
+
+<article id="l34"><h2>34. Día 2 · Equipo de ventas multiagente: tres formas de orquestar</h2>
+<ul>
+<li>Proyecto: <b>SDR automatizado</b> que redacta correos, elige el mejor y lo envía.</li>
+<li>Orquestación <b>por código</b> (la más simple y predecible) y <b>por LLM</b>, con <b>herramientas</b> o <b>handoffs</b> (más autonomía, menos fiabilidad).</li>
+<li>El instructor avisa de que, por experimentar, empieza con varios agentes y no evalúa contra métricas reales, lo que sería la buena práctica.</li>
+</ul>
+</article>
+
+<article id="l35"><h2>35. Día 2 · Herramientas de envío de correo</h2>
+<ul>
+<li>SendGrid o Resend exigen dominio y DNS; se usa <b>SMTP</b> con el correo propio (o Pushover como alternativa mediante un flag).</li>
+<li>En <code>.env</code>: <code>EMAIL_SMTP_SERVER</code>, <code>EMAIL_APP_PASSWORD</code> (contraseña de aplicación; en Google, 16 caracteres sin espacios) y <code>EMAIL_ADDRESS</code>.</li>
+<li><code>send_email</code> con <code>smtplib</code> envía solo <b>de ti a ti</b>.</li>
+<li><code>send_message</code> enruta a correo o push según <code>use_email</code>.</li>
+</ul>
+</article>
+
+<article id="l36"><h2>36. Día 2 · Orquestación por código frente a por LLM</h2>
+<ul>
+<li><b>Por código:</b> varias llamadas a <code>Runner.run</code>, interpretando cada salida; fiable y predecible.</li>
+<li><b>Por LLM:</b> un único <code>Runner.run</code> y herramientas que invocan a otros agentes.</li>
+<li>La documentación de OpenAI (*Agent orchestration*) cubre ambos, combinables.</li>
+<li>Los <b>structured outputs</b> permiten decidir en código de forma controlada.</li>
+<li>En producción suele preferirse el código; la orquestación por LLM destaca en productos autónomos como Claude Code.</li>
+</ul>
+</article>
+
+<article id="l37"><h2>37. Día 2 · Orquestar agentes por código con asyncio.gather</h2>
+<ul>
+<li>Tres agentes comerciales de <b>ComplAI</b> (SaaS de cumplimiento SOC 2): serio, humorístico y conciso.</li>
+<li>Se ejecutan en paralelo con <code>asyncio.gather</code> bajo una traza; un cuarto agente <b>Sales Picker</b> elige el mejor.</li>
+<li>Herramienta <code>send_email_tool</code> con <code>@function_tool</code> y docstring con argumentos.</li>
+<li>Agente <b>Sales Sender</b> con <code>ModelSettings(tool_choice="required")</code> para obligarle a usarla.</li>
+<li>Las trazas confirman el paralelismo y llega el correo (el humorístico).</li>
+</ul>
+</article>
+
+<article id="l38"><h2>38. Día 2 · Agentes como herramientas con un Sales Manager</h2>
+<ul>
+<li><code>agent.as_tool(tool_name, tool_description)</code> envuelve un agente como herramienta dentro del mismo <code>Runner.run</code>; ideal cuando el control vuelve al que llama.</li>
+<li>El instructor recomienda esta vía frente a handoffs.</li>
+<li><b>Sales Manager</b> con cuatro herramientas (tres redactores y envío) e instrucciones de generar, evaluar y enviar solo uno.</li>
+<li>Se puede <b>dibujar el grafo</b> de agentes.</li>
+<li>Un solo <code>Runner.run</code>; la traza muestra los redactores en paralelo y el envío; llega el correo.</li>
+</ul>
+</article>
+
+<article id="l39"><h2>39. Día 2 · Orquestar con handoffs</h2>
+<ul>
+<li><b>Handoff:</b> delegación sin esperar retorno (A→B), frente a herramienta (A→B→A). Al instructor le parece poco fiable y con prompts ocultos.</li>
+<li>Sales Manager con tres herramientas y <code>handoffs=[sales_sender]</code>, que elige y envía (fue necesario forzar la herramienta).</li>
+<li>Los nombres de agentes no deben llevar espacios si se convierten en herramientas (el SDK lo corrigió).</li>
+<li>Traza: redactores, handoff y envío correctos.</li>
+<li><b>Ejercicios:</b> añadir pasos con los tres métodos; reto: SendGrid/Resend o Telegram y continuar la conversación; evaluar contra ventas reales.</li>
+</ul>
+</article>
+
+<article id="l40"><h2>40. Día 3 · Usar cualquier LLM con el Agents SDK</h2>
+<ul>
+<li>Repaso: orquestar con código (robusto) o con LLM vía herramientas; evitar handoffs.</li>
+<li>Modelos no OpenAI en tres pasos: <b>base URL</b> compatible, cliente <b><code>AsyncOpenAI</code></b> y <b><code>OpenAIChatCompletionsModel</code></b> (alternativas beta: LiteLLM, AnyLLM).</li>
+<li>Tres redactores con las mismas instrucciones y distinto modelo: Gemini 3.1 Flash Lite, Kimi K2.6 (OpenRouter) y gpt-oss-120b (Groq), convertidos en herramientas.</li>
+<li>El envío se mueve a <code>messenger.py</code> (corrige un error del día anterior).</li>
+<li>La ejecución tarda 77 s casi todo por Kimi; el gestor (GPT 5.4 mini) elige <b>el correo de Kimi</b>.</li>
+</ul>
+</article>
+
+<article id="l41"><h2>41. Día 3 · Structured outputs con Pydantic</h2>
+<ul>
+<li>El LLM genera <b>JSON</b> según un esquema puesto en el prompt y el framework crea el objeto Python.</li>
+<li><b>Constrained decoding:</b> se anulan las probabilidades de tokens que romperían el esquema. No todos los proveedores lo soportan (p. ej. Groq).</li>
+<li>Mantener esquemas simples, con poco anidamiento.</li>
+<li><code>EmailReview(BaseModel)</code> con <code>is_professional</code>, <code>number_of_sentences</code>, <code>contains_placeholders</code> (con <code>Field(description=...)</code>); agente <b>Checker</b> con <code>output_type</code>.</li>
+<li><b>Guardrails</b> del SDK: de entrada (solo primer agente), de salida (solo el último) y de herramienta; <b>tripwire</b> que lanza excepción; por defecto corren en paralelo.</li>
+<li>El instructor prefiere implementarlos con código sencillo.</li>
+</ul>
+</article>
+
+<article id="l42"><h2>42. Día 3 · Guardrails, sandboxes y un adelanto de MCP</h2>
+<ul>
+<li>Guardrail de salida que usa el Checker y activa el tripwire si hay *placeholders* o no es profesional; un agente «cowboy» provoca la excepción.</li>
+<li>Alternativa recomendada: una segunda llamada a <code>Runner.run</code> y un <code>if</code>; más clara y portable.</li>
+<li><b>Ejercicios:</b> más modelos, guardrails y structured outputs.</li>
+<li><b>Sandbox Agents</b> (beta; en Windows requiere WSL): *manifest* (espacio de trabajo), *capabilities* y *sandbox run config*; encuentra y corrige un bug en <code>orders.py</code> (lista compartida entre claves).</li>
+<li><b>MCP</b> con <b>Context7</b> (Upstash): GPT-4o desconoce los sandbox agents; con el servidor MCP consulta documentación actual y responde.</li>
+</ul>
+</article>
+
+<article id="l43"><h2>43. Día 4 · Planificar un agente de Deep Research</h2>
+<ul>
+<li>Caso clásico de IA agéntica con gran aplicación comercial.</li>
+<li>Orquestación <b>por código</b>, con herramientas, structured outputs y <b>hosted tools</b>.</li>
+<li>Cuatro agentes: <b>búsqueda</b>, <b>planificador</b> (cinco búsquedas), <b>redactor</b> y <b>emailer</b>, cada uno con su función Python que llama a <code>Runner.run</code>.</li>
+<li>Constantes: GPT 5.4 mini, <code>use_email</code> y número de búsquedas.</li>
+</ul>
+</article>
+
+<article id="l44"><h2>44. Día 4 · Agente de búsqueda web con hosted tools</h2>
+<ul>
+<li><b>Hosted tools</b> corren en servidores de OpenAI: cómodas pero de pago (búsqueda web ≈ 1 céntimo) y atan al ecosistema OpenAI; más para prototipos.</li>
+<li>Otras: file search, code interpreter, hosted MCP, generación de imágenes y tool search.</li>
+<li>Cinco búsquedas por ejecución ≈ 5 céntimos; alternativas gratuitas en semanas siguientes.</li>
+<li>Agente con <code>WebSearchTool()</code> y <code>tool_choice="required"</code> que resume en 2-3 párrafos (&lt;300 palabras).</li>
+<li>En la traza aparece dentro de la llamada a la <b>Responses API</b>.</li>
+</ul>
+</article>
+
+<article id="l45"><h2>45. Día 4 · Agentes planificador, redactor y de correo</h2>
+<ul>
+<li><code>WebSearchItem</code> (<b><code>reason</code> antes que <code>query</code></b>, para que razone antes) y <code>WebSearchPlan</code> (lista).</li>
+<li>El orden de los campos es el orden de generación.</li>
+<li><b>Planner</b> con <code>output_type=WebSearchPlan</code>.</li>
+<li><b>Writer</b> con <code>ReportData</code> (resumen corto, informe en Markdown de al menos 1.000 palabras y preguntas de seguimiento).</li>
+<li><b>Emailer</b> con la herramienta <code>send_email_tool</code> que convierte el informe a HTML y envía correo o push.</li>
+</ul>
+</article>
+
+<article id="l46"><h2>46. Día 4 · Ejecutar el Deep Research completo</h2>
+<ul>
+<li>Cuatro funciones cortas; las búsquedas se lanzan en paralelo con <code>asyncio.gather</code>.</li>
+<li>Con GPT 5.4 mini y cinco búsquedas llega un informe por correo sobre los frameworks más populares, razonable aunque da peso a AutoGen.</li>
+<li>Trazas: planificador, cinco búsquedas paralelas, redactor y emailer.</li>
+<li>Con <b>GPT 5.5 y 20 búsquedas</b> (≈ 22 céntimos) el informe mejora claramente.</li>
+<li>Orquestar por código no impide que un LLM decida mediante structured outputs.</li>
+</ul>
+</article>
+
+<article id="l47"><h2>47. Día 5 · Convertir Deep Research en módulos Python</h2>
+<ul>
+<li>Carpeta <code>deep_research</code>: módulos de agente de <b>búsqueda</b>, <b>planificador</b>, <b>redactor</b> y <b>correo</b>.</li>
+<li>Variables opcionales en <code>.env</code>: <code>DEFAULT_MODEL_NAME</code> (por defecto GPT 5.4 mini), número de búsquedas y <code>USE_EMAIL</code>.</li>
+<li>El agente de correo pasa a usar la herramienta obligatoriamente.</li>
+<li><b><code>research_manager.py</code>:</b> clase <code>ResearchManager</code> con cinco funciones (planificar, buscar, escribir, enviar) y un <code>run</code> que las encadena.</li>
+<li><code>run</code> es un <b>generador</b> (<code>yield</code>) para mostrar el progreso en la interfaz.</li>
+</ul>
+</article>
+
+<article id="l48"><h2>48. Día 5 · Interfaz Gradio para Deep Research</h2>
+<ul>
+<li><code>simple.py</code>: caja de texto y botón conectados al generador; muestra estados y enlace a la traza.</li>
+<li><code>app.py</code> + <code>styles.py</code>: interfaz pulida con Claude Code (colores propios, ejemplos, modo claro/oscuro, impresión limpia).</li>
+<li>Pruebas: implantaciones agénticas de éxito comercial y «famosos que no soportan el queso».</li>
+<li>Los informes llegan también por correo.</li>
+</ul>
+</article>
+
+<article id="l49"><h2>49. Día 5 · Desplegar Deep Research en Hugging Face Spaces</h2>
+<ul>
+<li>Login con <code>uvx hf auth login</code> / <code>whoami</code> y <code>uv run gradio deploy</code> en la carpeta.</li>
+<li>*Secrets* necesarios (<code>OPENAI_API_KEY</code>, etc.); Spaces parece bloquear el SMTP: usar <code>USE_EMAIL=false</code> con Pushover, o SendGrid/Resend con dominio verificado.</li>
+<li>Reiniciar el Space y probar: llega la notificación.</li>
+<li><b>Retos:</b> (1) preguntas aclaratorias previas; (2) evals e iteración; (3) orquestar con un gestor y agentes como herramientas, con libertad para varias rondas, y demostrar mejora.</li>
+</ul>
+</article>
+
+<div class="sec">Sección 3 · Semana 3</div>
+
+<article id="l50"><h2>50. Día 1 · Introducción a CrewAI: Crews, Flows y el framework abierto</h2>
+<ul>
+<li>La web es <b>crewai.com</b>; productos de pago: <b>CrewAI AMP</b>/Enterprise (runtime de agentes) y <b>CrewAI Studio</b> (low-code).</li>
+<li>El curso usa el <b>framework open source</b>, gratuito y el que concentra el interés.</li>
+<li><b>Crews:</b> equipos de agentes con roles que colaboran. <b>Flows:</b> automatizaciones estructuradas que orquestan varios crews y su estado.</li>
+<li>Los crews son más populares y el foco de la semana.</li>
+<li>Es un framework más opinado, rápido de arrancar y con «pilas incluidas».</li>
+</ul>
+</article>
+
+<article id="l51"><h2>51. Día 1 · Conceptos: agentes, tareas, crews y YAML</h2>
+<ul>
+<li><b>Agent:</b> LLM con <b>role, goal y backstory</b>, que CrewAI combina en el system prompt (menos transparencia).</li>
+<li><b>Task:</b> descripción y salida esperada, asignada a un agente; definir bien las tareas importa más que los agentes.</li>
+<li><b>Crew:</b> agentes + tareas, en modo <b>secuencial</b> (como orquestar con código) o <b>jerárquico</b> (un LLM gestor decide).</li>
+<li>Configuración en <code>agents.yaml</code> y <code>tasks.yaml</code>; código en <code>crew.py</code> y <code>main.py</code>.</li>
+<li>Cambiar de LLM es fácil gracias a LiteLLM.</li>
+<li>Trampas: usar <code>GEMINI_API_KEY</code>; borrar el <code>.env</code> interno que crea el proyecto; las variables de entorno del sistema <b>tienen prioridad</b> sobre <code>.env</code> en CrewAI.</li>
+</ul>
+</article>
+
+<article id="l52"><h2>52. Día 1 · Instalar CrewAI con uv tool y añadir skills</h2>
+<ul>
+<li><code>uv tool install crewai==1.14.4</code> (versión fijada para evitar cambios incompatibles); ver con <code>uv tool list</code>.</li>
+<li>Windows: hacen falta las <b>MS Build Tools</b> o habrá un error de Chroma.</li>
+<li>Opcional: <code>npx skills add crewaiinc/skills</code> para que Cursor o Claude Code conozcan CrewAI.</li>
+<li>Carpeta <code>3_crew</code>: <code>reference</code> (proyectos hechos), <code>coursework</code> (para replicarlos) y <code>community_contributions</code>; README con novedades.</li>
+</ul>
+</article>
+
+<article id="l53"><h2>53. Día 1 · Primer crew: crewai create crew y crewai run</h2>
+<ul>
+<li>Cada proyecto es un proyecto uv: <code>crewai create crew nombre</code>; genera <code>src/&lt;nombre&gt;/config</code> con los YAML, <code>crew.py</code> y <code>main.py</code>.</li>
+<li>En el asistente, no introducir la clave y <b>borrar el <code>.env</code> interno</b>.</li>
+<li>Añadir <code>llm:</code> a cada agente en <code>agents.yaml</code> con la indentación correcta (los errores son crípticos) y guardar.</li>
+<li>Proyecto por defecto: investigador y analista de informes; tema cambiado a frameworks de agentes.</li>
+<li>Problemas de paquetes: <code>uv python pin 3.13</code> (u otra versión).</li>
+<li><code>crewai run</code> ejecuta dos tareas y genera <code>report.md</code>; no busca en la web.</li>
+</ul>
+</article>
+
+<article id="l54"><h2>54. Día 1 · Crew de debate: agentes y tareas en YAML</h2>
+<ul>
+<li><code>crewai create crew debate</code>, borrar <code>.env</code>, fijar Python si hace falta.</li>
+<li>Dos agentes: <b>debater</b> (persuasivo; éxito si gana) y <b>judge</b> (imparcial), con variable <code>{motion}</code>.</li>
+<li>Tres tareas: <b>propose</b> y <b>oppose</b> (debater) y <b>decide</b> (judge), cada una con fichero de salida.</li>
+<li>El YAML separa limpiamente los prompts del código.</li>
+</ul>
+</article>
+
+<article id="l55"><h2>55. Día 1 · Conectar crew.py y main.py y ejecutar el debate</h2>
+<ul>
+<li>En <code>crew.py</code>, métodos <code>@agent</code> y <code>@task</code> cuyos nombres deben <b>coincidir exactamente</b> con el YAML.</li>
+<li>En <code>main.py</code>, <code>inputs</code> con <code>motion</code> (pedido por teclado) y <code>kickoff</code>.</li>
+<li><code>crewai traces enable</code> y <code>crewai run</code>; moción: regular estrictamente los LLM.</li>
+<li>El juez considera más convincente la oposición.</li>
+<li>Las trazas confirman que recibe como contexto los argumentos previos; salidas en <code>output/</code>.</li>
+<li><b>Ejercicio:</b> reconstruir los cuatro ficheros y probar otra moción.</li>
+</ul>
+</article>
+
+<article id="l56"><h2>56. Día 2 · Los 5 pasos de un proyecto CrewAI, herramientas y contexto</h2>
+<ul>
+<li>Repaso: agent, task y crew; secuencial (orden de definición más dependencias) o jerárquico.</li>
+<li><b>Paso 1:</b> <code>crewai create crew</code> y borrar <code>.env</code>. <b>Paso 2:</b> <code>agents.yaml</code> y <code>tasks.yaml</code> con variables <code>{…}</code>. <b>Paso 3:</b> <code>crew.py</code>. <b>Paso 4:</b> <code>inputs</code> en <code>main.py</code>. <b>Paso 5:</b> <code>crewai run</code> (opcionalmente con trazas).</li>
+<li>Se puede definir todo en código, pero se recomienda dejar lo estático en YAML.</li>
+<li>Hoy: <b>herramientas</b> integradas y <b>context</b> entre tareas.</li>
+</ul>
+</article>
+
+<article id="l57"><h2>57. Día 2 · Investigador financiero: YAML, context y herramientas</h2>
+<ul>
+<li>Proyecto <code>financial_researcher</code> con agentes <b>researcher</b> y <b>analyst</b> y variables <code>{company}</code> y <code>{current_date}</code>; exigir información actual.</li>
+<li>La tarea de análisis declara <b><code>context</code></b> con la tarea de investigación; sin <code>context</code>, CrewAI pasa todas las salidas previas; con él, solo las indicadas.</li>
+<li>Herramientas integradas; se usa <b>SerperDevTool</b> (búsqueda Google, 2.500 consultas gratis).</li>
+<li>Alta en serper.dev y <code>SERPER_API_KEY</code> en <code>.env</code>.</li>
+</ul>
+</article>
+
+<article id="l58"><h2>58. Día 2 · Añadir Serper y ejecutar el investigador financiero</h2>
+<ul>
+<li><code>crew.py</code>: importar <code>SerperDevTool</code> de <code>crewai_tools</code> y asignarlo al investigador (<code>tools=</code>). Guardar.</li>
+<li><code>main.py</code>: pedir la empresa y pasar <code>company</code> y <code>current_date</code>.</li>
+<li>Con <b>Apple</b> hace búsquedas actuales (resultados del trimestre) y genera un informe en <code>output/</code>.</li>
+<li>Trazas (cuenta gratuita): llamadas a Serper, system prompt construido desde el YAML, texto añadido por CrewAI y contexto de la tarea previa.</li>
+<li>Recomienda estudiar los prompts e iterar sobre el YAML.</li>
+</ul>
+</article>
+
+<article id="l59"><h2>59. Día 3 · Stock Picker: structured outputs, herramientas propias y memoria</h2>
+<ul>
+<li>Repaso de los cinco pasos.</li>
+<li>Novedades: <b>structured outputs</b> con Pydantic a nivel de tarea, <b>herramienta propia</b> con decorador (push), proceso <b>jerárquico</b> y <b>memoria</b>.</li>
+<li><b>Unified memory:</b> basta <code>memory=True</code>; los agentes leen y escriben mediante herramientas; cómodo pero opaco.</li>
+<li>Trazas permanentes: cuenta en app.crewai.com, <code>crewai login</code> y activar (<code>tracing=True</code>, <code>CREWAI_TRACING_ENABLED=true</code> o <code>crewai traces enable</code>).</li>
+</ul>
+</article>
+
+<article id="l60"><h2>60. Día 3 · Structured outputs Pydantic en el Stock Picker</h2>
+<ul>
+<li><code>crewai create crew stock_picker</code>.</li>
+<li>Tres agentes: <b>buscador de empresas en tendencia</b>, <b>investigador financiero</b> y <b>selector de acciones</b>.</li>
+<li>Tres tareas: encontrar empresas <b>no vistas antes</b> (JSON), investigarlas (JSON) y elegir la mejor, <b>enviar push</b> y justificar (Markdown), con <code>context</code> explícito (que acota la información).</li>
+<li>Clases <code>TrendingCompany</code>, <code>TrendingCompanyList</code>, <code>TrendingCompanyResearch</code> y su lista, con descripciones.</li>
+<li>Structured output: <code>output_pydantic=</code> en la tarea. SerperDevTool para dos agentes y herramienta de push para el selector.</li>
+</ul>
+</article>
+
+<article id="l61"><h2>61. Día 3 · Herramientas propias, memoria y proceso jerárquico</h2>
+<ul>
+<li>Herramienta propia en <code>tools/push_tool.py</code> con el decorador <b><code>@tool</code></b> (nombre, type hints y docstring) y Pushover; import relativo en <code>crew.py</code>.</li>
+<li>Primera ejecución (36 s): recomienda <b>Broadcom</b>, envía push y genera <code>decision.md</code> y JSON conforme a Pydantic.</li>
+<li><b>Memoria:</b> <code>memory=True</code> en el crew y agentes.</li>
+<li><b>Jerárquico:</b> añadir agente <b>manager</b> (<code>allow_delegation=True</code>), <code>manager_agent=</code> y <code>Process.hierarchical</code> (sin manager, CrewAI usa uno por defecto).</li>
+<li>Nueva ejecución: recomienda <b>Microsoft</b>; las trazas muestran la jerarquía y la sección de <b>memorias</b> que CrewAI inyecta (recuperación RAG y herramienta de búsqueda en memoria).</li>
+<li>Avisos: no usar para invertir, falta evaluación; empezar siempre con un agente y una tarea.</li>
+</ul>
+</article>
+
+<article id="l62"><h2>62. Día 4 · Agente programador con CrewAI: introducción e instalación de Docker</h2>
+<ul>
+<li>Repaso de los cinco pasos.</li>
+<li>CrewAI <b>eliminó <code>allow_code_execution</code></b>; ahora ofrece sandboxes de pago en la nube, así que se construirán herramientas propias con Docker.</li>
+<li>Parte opcional: instalar <b>Docker Desktop</b> desde docker.com (en Windows con WSL) y dejarlo en ejecución.</li>
+<li>Un contenedor aísla el código; las imágenes son sus plantillas. No hace falta iniciar sesión.</li>
+</ul>
+</article>
+
+<article id="l63"><h2>63. Día 4 · Herramientas sandbox propias para el agente programador</h2>
+<ul>
+<li><code>docker ps</code> para comprobar; <code>crewai create crew coder</code>.</li>
+<li><b>Un solo agente</b> (desarrollador Python) y <b>una tarea</b> con salida <code>output/solution.md</code>.</li>
+<li>Se comprueba que <code>allow_code_execution</code> ya no tiene efecto.</li>
+<li><code>sandbox_tools.py</code> crea la carpeta <code>sandbox</code> y define con <code>@tool</code>: <b>listar, leer y escribir</b> ficheros.</li>
+<li>Ejecutar código es más peligroso: la cuarta herramienta irá en un contenedor que solo vea esa carpeta.</li>
+</ul>
+</article>
+
+<article id="l64"><h2>64. Día 4 · Ejecutar Python en un sandbox Docker</h2>
+<ul>
+<li>Herramienta <code>run_sandbox_python</code>: <code>docker run --rm</code> con la carpeta montada en <code>/workspace</code>, imagen Python 3.13 y límite de 60 s; devuelve la salida estándar.</li>
+<li>El encargo lo fija el propio autor en <code>main.py</code> (no desde entrada externa, por seguridad).</li>
+<li>Tarea: sumar un millón de términos de la serie de <b>Leibniz</b> ×4 → aproxima π.</li>
+<li>El agente lista, escribe y ejecuta el fichero; resultado verificado en trazas y <code>solution.md</code>.</li>
+<li>Es como construir tu propio mini Claude Code.</li>
+</ul>
+</article>
+
+<article id="l65"><h2>65. Día 5 · Equipo de ingeniería: definir los cuatro agentes</h2>
+<ul>
+<li>Lo disciplinado sería hacer fallar antes al agente simple con una tarea difícil y evaluar; aquí se pasa directamente al equipo.</li>
+<li>Cuatro agentes: <b>lead</b> de ingeniería (diseña, sin código), <b>backend</b> (Python), <b>frontend</b> (Gradio) y <b>tester</b>.</li>
+<li>El lead usa herramientas MCP de <b>Context7</b> y da guía explícita de <b>Gradio 6</b> (posterior al corte de conocimiento).</li>
+<li>Prompts refinados por iteración (no usar paquetes de terceros ni UI en backend; script de validación y paleta en frontend).</li>
+<li>Con GPT 5.5 el coste ronda 2 $; con GPT 5.4 mini, 0,10–0,20 $. Vigilar límites.</li>
+</ul>
+</article>
+
+<article id="l66"><h2>66. Día 5 · Tareas y crew.py del equipo, con Context7 MCP</h2>
+<ul>
+<li>Cuatro tareas (diseño, código, frontend, tests), con el diseño guardado en el sandbox y pasado como <code>context</code> (añadido también a frontend y tests).</li>
+<li>Frontend: <code>app.py</code> y <code>validate.py</code>; tests sobre el backend sin romper la app.</li>
+<li>En CrewAI, MCP es tan simple como <code>mcps=[...]</code> en el agente (lead y frontend).</li>
+<li><b>Bug</b> de la versión usada con herramientas con guiones: se corrige con <code>patch.py</code>, importado en <code>main.py</code> por su efecto secundario.</li>
+</ul>
+</article>
+
+<article id="l67"><h2>67. Día 5 · Herramientas sandbox con uv y requisitos para el equipo</h2>
+<ul>
+<li>El lead no recibe herramientas de escritura; los demás sí.</li>
+<li><code>reset_sandbox</code>: borra la carpeta, <code>uv init</code> y <code>uv add gradio</code>.</li>
+<li>Ejecución con <code>uv run</code> en la imagen de <b>Astral</b> con uv y Python 3.13; límite 300 s. <code>tracing=True</code>.</li>
+<li>Requisitos: gestión de cuentas para un <b>simulador de trading</b> (depósitos, compra/venta con precios fijos, historial, beneficio/pérdida, validaciones); servirá en la semana 6.</li>
+<li><b>Trampa:</b> CrewAI <b>cachea</b> herramientas con los mismos argumentos (listar ficheros no se actualizaba); se desactiva con una <code>cache_function</code> que devuelve falso. Se detectó en las trazas.</li>
+</ul>
+</article>
+
+<article id="l68"><h2>68. Día 5 · Ejecutar el equipo de ingeniería con varios modelos</h2>
+<ul>
+<li>Modelos mezclados: GPT 5.5 (lead y tester), Gemini 3.1 Pro Preview (backend) y Claude Opus 4.7 (frontend) vía OpenRouter; coste ≈ 4-5 $.</li>
+<li>La app generada funciona a la primera: cuentas, depósitos, compra/venta, cartera y errores correctos.</li>
+<li>Las trazas muestran MCP, escritura y ejecución, tests que fallan y se corrigen, y los tres modelos.</li>
+<li>Comparativa subjetiva con una sola prueba: 1.º todo GPT 5.5, 2.º mezcla, 3.º GPT + Claude.</li>
+<li><b>Retos:</b> proceso jerárquico, nuevos roles (calidad), feedback humano, interfaz Gradio y <b>Flows</b>.</li>
+</ul>
+</article>
+
+<div class="sec">Sección 4 · Semana 4</div>
+
+<article id="l69"><h2>69. Día 1 · El ecosistema LangChain: las cuatro capas</h2>
+<ul>
+<li>«LangChain» puede ser la empresa, el ecosistema, el framework o una librería. Nació a finales de 2022 (Harrison Chase); LCEL en 2023; LangGraph y LangSmith a principios de 2024; <b>1.0</b> en 2025 con cambios incompatibles.</li>
+<li>Productos: frameworks LangChain y LangGraph, <b>LangSmith</b> (observabilidad) y <b>LangSmith Deployment</b> (antes LangGraph Platform).</li>
+<li>Capa 1 <b>LangChain Core:</b> bloques para llamar a LLM. Capa 2 <b>LangGraph:</b> orquestación por grafo de dependencias.</li>
+<li>Capa 3 <b><code>create_agent</code></b> (en LangChain, construye un grafo LangGraph): lo más parecido a otros frameworks.</li>
+<li>Capa 4 <b>Deep Agents:</b> *harness* con sistema de ficheros, lista de tareas y bucle largo.</li>
+</ul>
+</article>
+
+<article id="l70"><h2>70. Día 1 · LangChain Core: ChatOpenAI, invoke, stream y @tool</h2>
+<ul>
+<li><code>ChatOpenAI</code>, <code>ChatAnthropic</code>…; <b><code>invoke</code></b> ejecuta cualquier objeto ejecutable y <b><code>stream</code></b> devuelve por partes.</li>
+<li>Con <code>base_url</code> y clave se usa OpenRouter (Claude Haiku 4.5).</li>
+<li>Mensajes tipados (<code>SystemMessage</code>, <code>HumanMessage</code>, <code>AIMessage</code>) o listas de diccionarios.</li>
+<li>Decorador <b><code>@tool</code></b>: nombre, descripción (docstring), args en JSON schema e <code>invoke</code> (ejemplo de cotización falsa).</li>
+<li>Documentación recomendada.</li>
+</ul>
+</article>
+
+<article id="l71"><h2>71. Día 1 · bind_tools y structured outputs: primer agente LangChain</h2>
+<ul>
+<li><code>llm.bind_tools([...])</code> crea un LLM con herramientas; una llamada solo devuelve la <b>intención</b> de usarlas.</li>
+<li>Hay que escribir el <code>if</code> y llamar de nuevo con el resultado: un agente muy simple y manual.</li>
+<li><b><code>with_structured_output(Modelo)</code></b> devuelve un objeto Pydantic (nombre, ticker, año de fundación de Amazon).</li>
+<li><b>Ejercicio:</b> añadir otra herramienta (p. ej. meteorología ficticia).</li>
+</ul>
+</article>
+
+<article id="l72"><h2>72. Día 2 · LangGraph: grafos, estado, nodos, aristas y reducers</h2>
+<ul>
+<li>Framework de bajo nivel para flujos <b>con estado y de larga duración</b>; no necesita ser de LLM.</li>
+<li><b>Graph</b>, <b>State</b>, <b>Nodes</b> (unidades de trabajo) y <b>Edges</b> (fijas o condicionales).</li>
+<li>Cinco pasos: definir el estado, crear el *graph builder*, añadir nodos, añadir aristas y <b>compilar</b>; luego <code>graph.invoke</code>.</li>
+<li>El estado es <b>inmutable</b>: cada nodo devuelve uno nuevo.</li>
+<li>El <b>reducer</b> combina cambios (como fusionar ediciones en Google Docs) y permite nodos en paralelo sin pisarse.</li>
+<li>Aporta repetibilidad y robustez, de ahí su éxito en empresa.</li>
+</ul>
+</article>
+
+<article id="l73"><h2>73. Día 2 · Primer grafo: nodos, aristas y herramientas</h2>
+<ul>
+<li>Estado <code>TypedDict</code> con <code>messages</code> anotado con el reducer <b><code>add_messages</code></b>.</li>
+<li>Primer grafo sin LLM (frases absurdas): <code>StateGraph</code>, <code>add_node</code>, <code>add_edge(START/END)</code>, <code>compile</code>, dibujo e <code>invoke</code>.</li>
+<li>Después, nodo chatbot con <code>ChatOpenAI</code>.</li>
+<li>Herramientas: <b>GoogleSerperRun</b> y <code>send_push_notification</code> con <code>@tool</code>; <b>ToolNode</b> y arista condicional <code>tools_condition</code>, con vuelta al chatbot.</li>
+<li>Prueba: ingredientes de la banoffee pie y notificación.</li>
+<li>Se añade un nodo <b>traductor</b> al español: tres nodos y cinco aristas.</li>
+</ul>
+</article>
+
+<article id="l74"><h2>74. Día 2 · LangSmith, super-steps y checkpointers</h2>
+<ul>
+<li>Repaso del bucle de herramientas: <code>bind_tools</code>, <code>tools_condition</code>, <code>ToolNode</code>.</li>
+<li><b>LangSmith</b> (opcional, 5.000 trazas gratis al mes): cuenta en smith.langchain.com, proyecto y cuatro variables en <code>.env</code>; muestra tokens, latencia y coste.</li>
+<li><b>Super-step:</b> una iteración del grafo; lo paralelo va junto y lo secuencial en pasos distintos. Un <code>invoke</code> es un turno completo con varios super-steps.</li>
+<li>Los <b>reducers</b> combinan dentro de un paso; el <b>checkpointer</b> guarda el estado entre pasos.</li>
+<li><b>MemorySaver</b> (en memoria) o <b>SqliteSaver</b> (persistente), identificados por <b><code>thread_id</code></b>; <code>get_state</code>, historial y «viaje en el tiempo».</li>
+</ul>
+</article>
+
+<article id="l75"><h2>75. Día 2 · Memoria y viaje en el tiempo: MemorySaver, SQLite y replay</h2>
+<ul>
+<li>Sin checkpointer, cada <code>invoke</code> olvida tu nombre.</li>
+<li>Con <code>MemorySaver</code> y <code>thread_id</code> recuerda; con <code>SqliteSaver</code> crea <code>memory.db</code>.</li>
+<li><code>get_state</code> e historial: 4 mensajes y 8 checkpoints en dos turnos.</li>
+<li><b>Replay:</b> config con un <code>checkpoint_id</code> anterior para reanudar desde ahí.</li>
+<li>Chat Gradio con traducción y push; LangSmith muestra pasos, tokens, coste y tiempos.</li>
+<li><b>Ejercicio:</b> usar historial, añadir una tercera herramienta y revisar trazas.</li>
+</ul>
+</article>
+
+<article id="l76"><h2>76. Día 3 · create_agent: la forma fácil de crear agentes</h2>
+<ul>
+<li>Capa 3: una función de LangChain que actúa como «asistente» y construye por detrás un grafo LangGraph.</li>
+<li>Con modelo, herramientas y system prompt se obtiene el bucle de agente; menos control, mucha más sencillez.</li>
+<li>Incluye memoria, structured outputs, <b>MCP</b> y <b>middleware</b>; versión async <b><code>ainvoke</code></b>.</li>
+<li>El lab requiere <b>Node</b> y usa <b>Playwright</b> (Microsoft) para manejar Chrome.</li>
+</ul>
+</article>
+
+<article id="l77"><h2>77. Día 3 · Un agente sencillo con create_agent y herramientas</h2>
+<ul>
+<li><code>create_agent(model="openai:gpt-5.4-mini", system_prompt=...)</code> (formato <code>proveedor:modelo</code>).</li>
+<li><code>invoke</code> / <code>ainvoke</code>; pregunta sobre qué es MCP.</li>
+<li>Herramientas <code>@tool</code> falsas de meteorología y población; responde sobre Roma (27 °C, 2,8 M).</li>
+<li><code>agent.get_graph()</code> dibuja el grafo LangGraph generado.</li>
+</ul>
+</article>
+
+<article id="l78"><h2>78. Día 3 · Memoria, structured outputs y middleware</h2>
+<ul>
+<li>Memoria pasando <code>checkpointer=MemorySaver()</code> y <code>thread_id</code>.</li>
+<li>Salida estructurada con <code>CityReport</code> (ciudad, tiempo, población) y <code>structured_response</code>.</li>
+<li><b>Middleware:</b> ganchos antes/después del modelo o de herramientas; ejemplo <code>@wrap_tool_call</code> que imprime cada llamada (cuatro para Londres y Roma).</li>
+<li>Incluidos de serie: <b>resumen</b> de conversaciones largas y <b>human in the loop</b>.</li>
+</ul>
+</article>
+
+<article id="l79"><h2>79. Día 3 · Automatizar el navegador con Node y Playwright</h2>
+<ul>
+<li>Comprobar <code>node --version</code> (<b>22 o más</b>); instalar con winget o brew (detalles en <code>setup_node.md</code>).</li>
+<li>Tras instalar, <b>reiniciar Cursor</b> (a veces el equipo) y re-ejecutar el notebook.</li>
+<li><code>npx -y playwright screenshot</code> con Chrome captura Hacker News en un PNG.</li>
+<li>La pregunta siguiente: dar esa capacidad a un agente.</li>
+</ul>
+</article>
+
+<article id="l80"><h2>80. Día 3 · Agente de investigación web con create_agent y Playwright MCP</h2>
+<ul>
+<li>El <b>servidor MCP de Playwright</b> ahorra escribir y describir las herramientas.</li>
+<li>En Windows, un truco permite usar MCP desde Jupyter.</li>
+<li><code>MultiServerMCPClient</code> con transporte <b>stdio</b> ofrece <b>23 herramientas</b> de navegador.</li>
+<li>Con <code>ainvoke</code> obtiene los tres primeros titulares de Hacker News; LangSmith muestra rodeos (captura, JavaScript) incluso con GPT 5.5.</li>
+<li><b>Ejercicios:</b> checkpointer y thread IDs, middleware que bloquee webs, probar otras herramientas.</li>
+</ul>
+</article>
+
+<article id="l81"><h2>81. Día 4 · Deep Agents: el harness para tareas largas</h2>
+<ul>
+<li>Capa 4: añade a <code>create_agent</code> un entorno: herramientas por defecto, <b>sistema de ficheros</b>, <b>lista de tareas</b> y <b>subagentes</b>, en un bucle largo.</li>
+<li>Se le da un objetivo y el harness decide cómo lograrlo.</li>
+<li>Comparable al <b>Claude Agent SDK</b> (solo modelos Anthropic) o a los sandbox agents; Deep Agents admite cualquier LLM de LangChain.</li>
+</ul>
+</article>
+
+<article id="l82"><h2>82. Día 4 · Skills: SKILL.md y progressive disclosure</h2>
+<ul>
+<li>Caso: investigar la electrificación de una flota y presentar resultados con estilo de la casa.</li>
+<li><b>Skill:</b> <code>SKILL.md</code> con <b>front matter YAML</b> (nombre y descripción) y Markdown; solo se carga entero si hace falta (<b>progressive disclosure</b>). Formato creado por Anthropic y muy extendido.</li>
+<li>Por qué no usar skills en todo: algunos frameworks ya las admiten; son más para usuarios de productos y harness, mientras que quien programa agentes controla el prompt.</li>
+<li>Las <b>herramientas</b> son más robustas: esquema y *constrained decoding*.</li>
+</ul>
+</article>
+
+<article id="l83"><h2>83. Día 4 · Primer deep agent: ficheros y lista de tareas</h2>
+<ul>
+<li>Requiere claves OpenAI y Serper; la herramienta Serper de <code>langchain-community</code> está en vías de retirada.</li>
+<li>Encargo: red pública de recarga de vehículos eléctricos en EE. UU. y dos grandes proveedores, en <code>charging.md</code>.</li>
+<li><code>create_deep_agent(model, tools, system_prompt, backend=carpeta sandbox)</code>.</li>
+<li>Usó <code>write_todos</code>, búsquedas y <code>write_file</code> (herramientas del harness); informe con EVgo y Electrify America.</li>
+<li>Anima a cambiar de país o de problema.</li>
+</ul>
+</article>
+
+<article id="l84"><h2>84. Día 4 · Subagentes y la herramienta task</h2>
+<ul>
+<li>El agente principal delega con una herramienta <b><code>task</code></b>.</li>
+<li>Subagente definido como diccionario: nombre (<code>vehicle-researcher</code>), descripción, system prompt.</li>
+<li>Misión: comparar <b>Tesla Model Y</b> y <b>Ford Mustang Mach-E</b> para 100 coches; escribe <code>fleet.md</code> y recomienda el Model Y.</li>
+<li>LangSmith muestra middleware del harness: resumen de contexto y caché de prompts de Anthropic (sin efecto con otros modelos).</li>
+<li>Los frameworks opinados añaden complejidad en la que hay que confiar.</li>
+</ul>
+</article>
+
+<article id="l85"><h2>85. Día 4 · Skills en Deep Agents: un PowerPoint con SKILL.md</h2>
+<ul>
+<li>Herramienta propia <code>create_slide</code> (con <code>slidekit.py</code>, plantilla de la ficticia <b>Vaultway Research</b>).</li>
+<li>La skill define el estilo: título corto, tres viñetas, recomendación y colores de marca.</li>
+<li>Subagente <b>slide maker</b> con la herramienta y <code>skills=</code> apuntando a una carpeta (cada subcarpeta con su <code>SKILL.md</code>).</li>
+<li>Genera <code>fleet.pptx</code> de una diapositiva.</li>
+<li><b>Ejercicios:</b> Playwright como otro subagente (async), más skills, una presentación completa y aplicarlo al negocio.</li>
+</ul>
+</article>
+
+<article id="l86"><h2>86. Día 5 · Sidekick: un compañero autónomo con create_agent</h2>
+<ul>
+<li>Vuelta a la capa 3: un <b>worker</b> con muchas herramientas y memoria.</li>
+<li>Middleware: <b>lista de tareas</b> visible en la UI, redacción de datos personales, <b>tope de llamadas</b> y <b>human in the loop</b>.</li>
+<li>Un LLM <b>evaluador</b> aparte comprueba los criterios de éxito.</li>
+<li><b>Sidekick</b> (idea del «Operator»): tarea + criterios de éxito; navega con Playwright, usa ficheros, gestiona tareas y envía push.</li>
+</ul>
+</article>
+
+<article id="l87"><h2>87. Día 5 · Preparación del Sidekick: herramientas, middleware y evaluador</h2>
+<ul>
+<li>Middleware: to-do list, <b>PII</b> (oculta emails), límite de <b>30 llamadas</b>, human in the loop y uno propio <code>tolerate_tool_errors</code>.</li>
+<li>Bucle: worker → evaluador con structured output → parar o repetir.</li>
+<li>Detalles técnicos para mantener el navegador abierto y truco de Windows para notebooks.</li>
+<li><code>InMemorySaver</code> es el nuevo nombre de <code>MemorySaver</code>.</li>
+<li><code>sidekick_tools.py</code>: Pushover, Serper, Wikipedia, sesión MCP y <code>get_all_tools</code>.</li>
+</ul>
+</article>
+
+<article id="l88"><h2>88. Día 5 · Human in the loop: aprobar y rechazar</h2>
+<ul>
+<li>Worker simple (búsqueda, push, Wikipedia): quién ganó el Nobel de Física 2023 (Agostini, Krausz y L'Huillier) y notificación.</li>
+<li><code>HumanInTheLoopMiddleware(interrupt_on={book_meeting})</code> con checkpointer: el agente <b>se pausa</b>.</li>
+<li>Se reanuda con <code>Command(resume={"decisions":[{"type":"approve"}]})</code>.</li>
+<li>Otras decisiones: <b>edit</b> (cambiar parámetros) y <b>reject</b> (con mensaje, p. ej. «no hay reuniones los viernes»).</li>
+</ul>
+</article>
+
+<article id="l89"><h2>89. Día 5 · Dentro del módulo Sidekick</h2>
+<ul>
+<li><code>sidekick.py</code>: modelo Pydantic <b><code>EvaluatorOutput</code></b> (feedback, éxito, necesita usuario).</li>
+<li>El prompt incorpora conocimiento propio (p. ej. usar Google Flights) y la fecha al final (mejor caché).</li>
+<li>Middleware propio con <code>wrap_tool_call</code> que devuelve el error al modelo.</li>
+<li><code>create_agent</code> con todas las herramientas, to-do, PII (emails y tarjetas), límite de llamadas y HITL para <code>send_push_notification</code> y <code>request_human_help</code>; checkpointer.</li>
+<li>Evaluador <code>ChatOpenAI</code> con structured output; <code>run_turn</code> avanza, pide aprobación y reintenta.</li>
+</ul>
+</article>
+
+<article id="l90"><h2>90. Día 5 · Ejecutar el Sidekick en tareas reales</h2>
+<ul>
+<li><code>setup</code> carga <b>41 herramientas</b> (Playwright, Serper, push, Wikipedia, ficheros…); el grafo requiere un parche por un bug con corchetes.</li>
+<li>Tarea 1: titular principal de Hacker News; el evaluador lo da por cumplido.</li>
+<li>Tarea 2: mejores vuelos ida y vuelta Nueva York–Londres a un mes, top 3 en <code>flights.md</code> y push.</li>
+<li>Se pausa antes del push; <code>todos</code> muestra el progreso; al reanudar notifica (Icelandair, 748 $) y se evalúa como completado.</li>
+</ul>
+</article>
+
+<article id="l91"><h2>91. Día 5 · Interfaz Gradio del Sidekick y cierre</h2>
+<ul>
+<li>Gradio estilizado con Claude Code (<code>styles.py</code>): chat, petición, criterios de éxito y panel del <b>plan</b>.</li>
+<li>El plan se va marcando; pide aprobar el push; el evaluador confirma. Esta vez gana Norse Atlantic (755 $).</li>
+<li>LangSmith registra <b>tres trazas</b> (ejecución, aprobación, evaluación).</li>
+<li><b>Reto:</b> convertirlo en tu propio Sidekick con conocimiento y herramientas de tu trabajo.</li>
+</ul>
+</article>
+
+<div class="sec">Sección 5 · Semana 5</div>
+
+<article id="l92"><h2>92. Día 1 · Introducción a Google ADK</h2>
+<ul>
+<li>Semana de repaso rápido de seis frameworks (y medio): una vez conoces uno, conoces casi todos.</li>
+<li>Programa: Google ADK y A2A; Strands y Pydantic AI; Microsoft Agent Framework y Agno; Mastra (TypeScript); proyecto Agent Loop.</li>
+<li>Mismos <b>cinco pasos</b> en cada lab: crear agente, ejecutarlo, herramientas, MCP y bucle con objetivo.</li>
+<li>ADK (abril 2025, varios lenguajes): funciones como herramientas sin decorador, <b>ADK Web</b> local, MCP y <b>A2A</b> nativos; otros modelos vía LiteLLM; algo más pesado.</li>
+</ul>
+</article>
+
+<article id="l93"><h2>93. Día 1 · Primer agente con Google ADK y herramientas</h2>
+<ul>
+<li>Node necesario; Gemini por defecto (<code>swap_ai.md</code> para otros); no activar Vertex AI salvo que se use.</li>
+<li><code>LlmAgent(model, name, instruction)</code>; <code>InMemoryRunner(...).run_debug</code>.</li>
+<li>Lista de tareas persistente en <b>SQLite</b> (módulo <code>board</code>) con objetivos y pasos, para compartirla entre agentes.</li>
+<li>Herramientas = funciones con type hints y docstring (ver, planificar, completar).</li>
+<li>Herramienta de push con sonido distinto.</li>
+</ul>
+</article>
+
+<article id="l94"><h2>94. Día 1 · Bucle de agente ADK con MCP y panel ADK Web</h2>
+<ul>
+<li><b>MCPToolset</b> con el servidor filesystem de Anthropic limitado a <code>workspace</code>; resume <code>notes.txt</code>.</li>
+<li>Objetivo en el tablero: traducir las notas al español, escribir <code>spanish.txt</code> y notificar; con runner y sesión completos (más código).</li>
+<li>El agente añade subpasos y los tacha; éxito.</li>
+<li>Empaquetado en <code>worker.py</code> (<code>uv run worker.py</code>; <code>--seed-only</code>).</li>
+<li><code>uv run adk web</code> en el puerto 8000: chat y visualización de herramientas.</li>
+</ul>
+</article>
+
+<article id="l95"><h2>95. Día 1 · El protocolo A2A: agent cards y demo</h2>
+<ul>
+<li><b>A2A:</b> estándar de Google (hoy en la Linux Foundation) para que agentes se descubran y se llamen; <b>agent card</b> en una URL <code>.well-known</code>.</li>
+<li>Escepticismo del instructor: más hype que adopción; aún se resuelven las arquitecturas propias.</li>
+<li>Se presenta como complemento de MCP, pero MCP también sirve para exponer agentes como herramientas (p. ej. Firecrawl).</li>
+<li>Demo: traductor expuesto en el puerto 8001, su <code>agent-card.json</code> y un «concierge» en ADK Web que le delega.</li>
+<li><b>Ejercicio:</b> más interacciones o comparar con MCP.</li>
+</ul>
+</article>
+
+<article id="l96"><h2>96. Día 2 · Strands Agents de AWS</h2>
+<ul>
+<li><b>Strands Agents:</b> open source de AWS, muy ligero, Python y TypeScript, GA en julio 2025; Bedrock por defecto; MCP y A2A; observabilidad AWS u OpenTelemetry. Conviene fijar versión.</li>
+<li><code>Agent(model=OpenAIModel(...), system_prompt=...)</code>; <code>invoke_async</code>.</li>
+<li>Herramientas con <code>@tool</code>.</li>
+<li>MCP filesystem con <code>MCPClient</code> y parámetros stdio.</li>
+<li>Objetivo en bucle completado (<code>spanish.txt</code>); también en <code>strands_worker.py</code>.</li>
+</ul>
+</article>
+
+<article id="l97"><h2>97. Día 2 · Pydantic AI y structured outputs</h2>
+<ul>
+<li>Del equipo de Pydantic; inspiró en parte el OpenAI Agents SDK; tipado fuerte; V1 (hay V2 beta).</li>
+<li>Observabilidad con <b>Logfire</b> (no usada); structured outputs muy naturales; sin orquestación tipo <code>create_agent</code>.</li>
+<li><code>Agent("openai-chat:gpt-5.4-mini", instructions=...)</code>; <code>agent.run</code>.</li>
+<li>Herramientas como funciones normales (decoradores opcionales).</li>
+<li>MCP con <code>toolsets=[...]</code>; objetivo en bucle completado.</li>
+</ul>
+</article>
+
+<article id="l98"><h2>98. Día 2 · Ejecutar el agente Pydantic AI y cierre</h2>
+<ul>
+<li><code>uv run pydantic_worker.py</code> repite el flujo desde un módulo y completa el objetivo.</li>
+<li>Matiz: Pydantic AI ofrece decoradores, pero bastan funciones.</li>
+<li>Conclusión intencionada: los frameworks son muy parecidos.</li>
+</ul>
+</article>
+
+<article id="l99"><h2>99. Día 3 · Microsoft Agent Framework, AutoGen y Semantic Kernel</h2>
+<ul>
+<li>Historia: <b>AutoGen</b> → reescritura y escisión <b>AG2</b> → <b>Microsoft Agent Framework (MAF)</b>, sucesor oficial.</li>
+<li>MAF fusiona AutoGen (que queda en declive) y <b>Semantic Kernel</b>.</li>
+<li>Funciones como herramientas, MCP incluido, <code>agent.run</code>, workflows sofisticados, <b>.NET</b> y Python, telemetría.</li>
+<li>En contra: cambios de nombres en 2026 y juventud.</li>
+</ul>
+</article>
+
+<article id="l100"><h2>100. Día 3 · Lab con Microsoft Agent Framework</h2>
+<ul>
+<li><code>Agent(client=OpenAIChatClient(model), instructions=...)</code>; <code>await agent.run</code>.</li>
+<li>Herramientas como funciones del tablero.</li>
+<li>MCP con <code>MCPStdioTool</code> (subclase como parche para notebooks en Windows).</li>
+<li>Objetivo en bucle completado y repetido con <code>uv run maf_worker.py</code>.</li>
+</ul>
+</article>
+
+<article id="l101"><h2>101. Día 3 · Introducción a Agno</h2>
+<ul>
+<li><b>Agno</b> (antes Phidata): framework Python rápido y ligero; crea agentes en microsegundos.</li>
+<li><b>AgentOS:</b> runtime de pago (con nivel gratuito según cree) para desplegar y escalar.</li>
+<li>Herramientas como funciones, MCP, <code>agent.arun</code>.</li>
+<li>En contra: cambios de la V2 y empuje comercial hacia AgentOS.</li>
+</ul>
+</article>
+
+<article id="l102"><h2>102. Día 3 · Agente con Agno: herramientas, MCP y bucle</h2>
+<ul>
+<li><code>Agent(model=OpenAIChat(id=...), instructions=...)</code>; <code>await agent.arun</code>.</li>
+<li>Funciones con docstring como herramientas.</li>
+<li><code>MCPTools</code> con context manager (parche para Windows en notebooks).</li>
+<li>Objetivo en bucle completado y con <code>uv run agno_worker.py</code>.</li>
+<li>Moraleja: los cinco pasos son iguales; usa los labs como recetario.</li>
+</ul>
+</article>
+
+<article id="l103"><h2>103. Día 4 · Introducción a Mastra, el framework nativo en TypeScript</h2>
+<ul>
+<li>Creado en TypeScript desde el principio, por el equipo de Gatsby.</li>
+<li>Gran experiencia de desarrollo, herramientas con <b>Zod</b> (equivalente a Pydantic), MCP, <code>agent.generate</code> y un <b>Studio</b> local.</li>
+<li>Usa el <b>Vercel AI SDK</b> para cambiar de modelo.</li>
+<li>En contra: más fontanería y cambios recientes; muy popular.</li>
+</ul>
+</article>
+
+<article id="l104"><h2>104. Día 4 · Agentes en TypeScript con Mastra: herramientas y MCP</h2>
+<ul>
+<li>Sin notebooks: <code>lab.md</code> y cinco programas; <b>Node 24 o superior</b> y <code>npm install</code>.</li>
+<li><code>board.ts</code> (tablero SQLite) y <code>tools.ts</code> (<code>createTool</code> con esquema Zod y <code>execute</code>; <code>makeFilesystem</code> con cliente MCP vía <code>npx</code>).</li>
+<li>Paso 1: <code>new Agent({id, name, instructions, model: "proveedor/modelo"})</code>. Paso 2: <code>agent.generate</code>.</li>
+<li>Paso 3: herramientas del tablero. Paso 4: herramientas del servidor MCP de ficheros.</li>
+<li>Se ejecutan con <code>npm run step1</code> … <code>step4</code>.</li>
+</ul>
+</article>
+
+<article id="l105"><h2>105. Día 4 · Bucle de agente en Mastra y Mastra Studio</h2>
+<ul>
+<li>Paso 5: combinar herramientas del tablero con <code>listTools()</code> del MCP y <code>worker.generate</code>.</li>
+<li>Objetivo completado: <code>spanish.txt</code> creado.</li>
+<li><code>npm run dev</code> abre <b>Mastra Studio</b> en <code>localhost:4111</code> para chatear con el agente.</li>
+<li>Mismo patrón que en Python, con <code>generate</code>, <code>createTool</code> y Zod.</li>
+</ul>
+</article>
+
+<article id="l106"><h2>106. Día 5 · Proyecto Agent Loop: arquitectura multi-framework</h2>
+<ul>
+<li>Repaso: diferencias menores (nombres, decoradores, forma de ejecutar, tooling); elige según equipo y gusto.</li>
+<li>Proyecto: dado un idioma, crear una <b>web de minijuegos</b> para aprenderlo.</li>
+<li><b>Orquestador ADK</b> (bucle externo) lanza en paralelo cinco constructores (Strands, Pydantic AI, MAF, Agno, Mastra) que comparten un tablero SQLite; cada uno tiene su bucle.</li>
+<li>Un agente <b>QA</b> prueba con Playwright MCP; el orquestador puede arreglar fallos.</li>
+<li>No requiere <b>A2A</b>: todo el código es propio. Se orquesta con LLM, a costa de fiabilidad.</li>
+</ul>
+</article>
+
+<article id="l107"><h2>107. Día 5 · Dentro del Agent Loop: orquestador, QA y CSS</h2>
+<ul>
+<li><code>orchestrator.py</code>: gestiona procesos y crea un <code>LlmAgent</code> ADK con herramientas para el tablero y lanzar el equipo; prompt en fichero aparte (modificable).</li>
+<li><b>QA tester:</b> Playwright MCP y herramienta <code>report_game</code>.</li>
+<li><b>Agente CSS:</b> estilo común, separado porque mejora el resultado.</li>
+<li><code>config.py</code> elige modelos (Gemini 3.5 Flash orquestador, GPT 5.5 workers).</li>
+<li><code>uv run agent_loop.py</code>, con opciones de idioma y de omitir frameworks.</li>
+</ul>
+</article>
+
+<article id="l108"><h2>108. Día 5 · Ejecutar el bucle: seis frameworks construyen en paralelo</h2>
+<ul>
+<li>Cinco constructores tachan sus tareas en un tablero común bajo el orquestador ADK.</li>
+<li>La fase de QA abre el navegador y prueba cada juego (con algún timeout del MCP).</li>
+<li>Resultado: un «arcade» de español con juegos de colores, números, saludos, tapas y verbos.</li>
+<li>Se colabora sin A2A, solo con llamadas y prompts.</li>
+<li><b>Reto:</b> aplicarlo a un problema propio con <b>resultado medible</b> y bucle de feedback; compartir.</li>
+</ul>
+</article>
+
+<div class="sec">Sección 6 · Semana 6 - MCP</div>
+
+<article id="l109"><h2>109. Día 1 · Bienvenida a la semana MCP: frameworks y agent harness</h2>
+<ul>
+<li>Recomienda no saltarse al menos las semanas 1 y 2.</li>
+<li>Agente = LLM con herramientas en bucle = <b>LLM + harness</b>.</li>
+<li>Continuo de ligero a completo: llamadas directas, LangChain Core, LangGraph, Strands; zona media (OpenAI Agents SDK, ADK, Agno, Mastra, Pydantic AI, <code>create_agent</code>); CrewAI; Deep Agents; <b>Claude Agent SDK</b>.</li>
+<li>Más a la derecha: menos trabajo pero más difícil de depurar; el instructor prefiere la izquierda.</li>
+<li>Claude Agent SDK controla Claude Code por código (<code>query</code>); solo Claude, no se cubre.</li>
+</ul>
+</article>
+
+<article id="l110"><h2>110. Día 1 · ¿Qué es MCP? Arquitectura host, cliente y servidor</h2>
+<ul>
+<li><b>No</b> es un framework de agentes: es un <b>estándar</b> para integrar herramientas, recursos y prompts de terceros (el «USB-C» de la IA); en la práctica, sobre todo herramientas.</li>
+<li>Escepticismo: la innovación está en las herramientas (p. ej. Playwright); ya había ecosistemas y convertir tu función en herramienta es trivial.</li>
+<li>Entusiasmo: integración fácil, ecosistema enorme y estándar acordado (creado por Anthropic, hoy en la <b>Agentic AI Foundation</b>).</li>
+<li><b>Host:</b> tu aplicación o agente. <b>Client:</b> uno por servidor, dentro del host. <b>Server:</b> proceso aparte con las herramientas (ej. Fetch).</li>
+<li>Los frameworks crean los clientes por ti.</li>
+</ul>
+</article>
+
+<article id="l111"><h2>111. Día 1 · Cómo funciona MCP: servidores locales y remotos</h2>
+<ul>
+<li>Tres arquitecturas: servidor <b>local</b> con recursos locales (filesystem), local que llama a una <b>API web</b> (fetch, bolsa, tiempo) y <b>remoto</b> (Jira/Atlassian, Context7).</li>
+<li>El servidor hace dos cosas: <b>list tools</b> (descripciones en JSON para el LLM) y <b>call tool</b>.</li>
+<li>Su aportación clave es describir una API en lenguaje natural.</li>
+<li>Al construir agentes lo habitual es local; lo remoto es más común en productos como Claude Code o para cuentas de terceros.</li>
+</ul>
+</article>
+
+<article id="l112"><h2>112. Día 1 · Mecanismos de transporte MCP y parámetros</h2>
+<ul>
+<li><b>STDIO:</b> el cliente lanza un proceso local y habla por entrada/salida estándar; lo más común.</li>
+<li><b>Streamable HTTP:</b> para remotos (sustituye a <b>SSE</b>); lo local puede usar ambos.</li>
+<li>Los servidores se describen con <b>parámetros</b>: comando y argumentos (STDIO) o URL (HTTP).</li>
+<li><b>uvx</b> ejecuta servidores Python (<code>mcp-server-fetch</code>), <b>npx</b> los de Node (<code>@playwright/mcp@latest</code>); también contenedores Docker.</li>
+</ul>
+</article>
+
+<article id="l113"><h2>113. Día 1 · Primer lab MCP: Fetch, Playwright y Filesystem</h2>
+<ul>
+<li>Con OpenAI Agents SDK; en Windows ya funciona STDIO sin WSL, con un pequeño parche para notebooks.</li>
+<li><code>MCPServerStdio</code> con <b>timeout de 60 s</b> (la primera descarga tarda; por defecto 5 s).</li>
+<li><b>Fetch</b> (una herramienta): su descripción muestra el valor del prompting experto, y su <code>input_schema</code>.</li>
+<li><b>Playwright MCP:</b> muchas herramientas de navegador (requiere Node 22+).</li>
+<li><b>server-filesystem:</b> operaciones de ficheros limitadas a <code>sandbox</code>.</li>
+</ul>
+</article>
+
+<article id="l114"><h2>114. Día 1 · Un agente que navega la web con MCP y trazas</h2>
+<ul>
+<li>Host = kernel del notebook; clientes = los crea el SDK; servidores = procesos de <code>npx</code>/<code>uvx</code>.</li>
+<li>Agente con filesystem y Playwright (<code>mcp_servers=</code>, <b>max_turns 20</b>): busca una receta de banoffee pie y la guarda en <code>banoffee.md</code>.</li>
+<li>Servidor <b>remoto</b> con <code>MCPServerStreamableHttp</code>: <b>Context7</b> permite a GPT-4o mini responder sobre sandbox agents.</li>
+<li>Las trazas muestran navegación, escritura y consultas (<code>resolve-library-id</code>, <code>query-docs</code>).</li>
+</ul>
+</article>
+
+<article id="l115"><h2>115. Día 2 · Repaso de MCP antes de crear tu propio servidor</h2>
+<ul>
+<li><b>Host</b> (la aplicación) crea un <b>cliente</b> por cada <b>servidor</b>; el servidor lista y ejecuta herramientas (recursos y prompts, poco usados).</li>
+<li>A menudo envuelve una API y la describe en lenguaje natural; suele <b>ejecutarse en tu máquina</b> aunque el código venga de fuera.</li>
+<li>Transportes: <b>STDIO</b> (locales) y <b>streamable HTTP</b> (obligatorio en remotos; sustituye a SSE).</li>
+<li>Parámetros: <code>uvx</code> (Python), <code>npx</code> (Node) o Docker; URL para HTTP.</li>
+</ul>
+</article>
+
+<article id="l116"><h2>116. Día 2 · Por qué crear tu propio servidor MCP (y cuándo no)</h2>
+<ul>
+<li>Motivos: <b>compartir</b> herramientas, ofrecer una biblioteca homogénea en una empresa (varios lenguajes) o <b>aprender</b> la fontanería.</li>
+<li>No hacerlo para tus propias herramientas: basta una función con docstring y decorador; MCP añade proceso y complejidad.</li>
+<li>La innovación está en la herramienta; MCP sirve para usar las de otros.</li>
+<li>Aquí se construirá uno solo con fin educativo.</li>
+</ul>
+</article>
+
+<article id="l117"><h2>117. Día 2 · Marketplaces MCP y un servidor con FastMCP</h2>
+<ul>
+<li>Directorios: <b>Glama</b> y <b>Smithery</b>; en cada ficha están los parámetros de conexión (p. ej. Firecrawl, Context7).</li>
+<li>Se reutiliza <b><code>accounts.py</code></b>, escrito por el equipo de ingeniería de CrewAI (semana 3): cuentas, compra/venta, informes y transacciones.</li>
+<li>Servidor con <b>FastMCP</b> (<code>mcp.run(transport="stdio")</code>).</li>
+<li>Herramienta decorada con descripción en el docstring (p. ej. <code>get_balance</code>) que delega en el módulo.</li>
+</ul>
+</article>
+
+<article id="l118"><h2>118. Día 2 · Ejecutar y usar tu servidor MCP desde un agente</h2>
+<ul>
+<li>Herramientas: saldo, posiciones, comprar, vender y <b>cambiar estrategia</b>, más recursos.</li>
+<li>Parámetros: <code>uv run</code> del módulo (<code>backend/accounts_server.py</code>).</li>
+<li><code>list_tools</code> las muestra; un agente responde saldo y posiciones de Ed (3 acciones de Amazon); verificado en trazas.</li>
+<li><b>Ejercicio:</b> servidor MCP de notificaciones Pushover (solución en <code>push_server.py</code>).</li>
+</ul>
+</article>
+
+<article id="l119"><h2>119. Día 3 · Context engineering con servidores MCP</h2>
+<ul>
+<li>Repaso de las tres configuraciones: local, local que llama a API y remota.</li>
+<li>Cuarta: <b>hosted/managed MCP</b> de OpenAI (vía Responses API): ata a OpenAI; dejarla como última opción.</li>
+<li>Recomendado: STDIO y después streamable HTTP; SSE es legado.</li>
+<li>Context engineering (Phil Schmid): instrucciones, memoria a corto y largo plazo, RAG, herramientas y structured outputs, con solapes (RAG agéntico).</li>
+</ul>
+</article>
+
+<article id="l120"><h2>120. Día 3 · Memoria a largo plazo y búsqueda web con MCP</h2>
+<ul>
+<li>Servidor <b>memory</b> de Anthropic: entidades, relaciones y observaciones en <code>memory.json</code> (grafo ligero).</li>
+<li>Guarda datos sobre Ed y el curso y los recuerda en otra conversación; trazas: <code>create_entities</code>, <code>create_relations</code>, búsqueda.</li>
+<li><b>Tavily</b> (clave gratuita sin tarjeta, <code>TAVILY_API_KEY</code>), vía <code>npx</code> pasando la variable de entorno.</li>
+<li><b><code>create_static_tool_filter</code></b> limita a <code>tavily-search</code>; informe sobre Amazon.</li>
+</ul>
+</article>
+
+<article id="l121"><h2>121. Día 3 · RAG agéntico con el servidor MCP de Qdrant</h2>
+<ul>
+<li><b>Agentic RAG:</b> la recuperación vectorial como herramientas del agente.</li>
+<li><b>mcp-server-qdrant</b> (<code>uvx</code>), local y sin clave, con el encoder *all-MiniLM-L6-v2*; herramientas <code>qdrant-find</code> y <code>qdrant-store</code> (puede fallar en algunos equipos).</li>
+<li>Un agente investiga NVIDIA con Tavily y guarda; otro, sin internet, responde desde Qdrant.</li>
+<li>Un RAG casi sin esfuerzo: basta con los parámetros.</li>
+</ul>
+</article>
+
+<article id="l122"><h2>122. Día 3 · Datos de mercado por MCP y progressive disclosure</h2>
+<ul>
+<li><b>Massive</b> (antes Polygon.io): opcional (<code>MASSIVE_API_KEY</code>), instalado desde GitHub con <code>uvx --from</code>; si no, simulador propio con <code>get_share_price</code>.</li>
+<li>El servidor oficial pasó de muchas herramientas a herramientas <b>meta</b> (buscar endpoints, documentación, llamar): <b>progressive disclosure</b>.</li>
+<li>Ahorra contexto y mejora la coherencia; el equilibrio se halla experimentando.</li>
+<li>Precio de Apple 297,23 (after-hours) leído del endpoint de última operación; planes de pago para tiempo real.</li>
+<li><b>Ejercicio:</b> añadir otro servidor de un marketplace.</li>
+</ul>
+</article>
+
+<article id="l123"><h2>123. Día 4 · Proyecto final: un parqué de traders autónomos</h2>
+<ul>
+<li>Proyecto vertical (servicios financieros) con <b>6 servidores MCP y 17 herramientas</b>.</li>
+<li>Combina orquestación por LLM (<code>as_tool</code>) y por código (<code>Runner.run</code>).</li>
+<li>Los agentes deciden operaciones, así que se <b>evaluará</b> con resultados y habrá feedback.</li>
+<li><b>Solo educativo:</b> no usar para decisiones reales de inversión.</li>
+</ul>
+</article>
+
+<article id="l124"><h2>124. Día 4 · Arquitectura: agentes trader e investigador</h2>
+<ul>
+<li>MCP: cuentas (propio), push, mercado (Massive o simulado), fetch, Tavily y memoria; además recursos.</li>
+<li>Cuatro <b>traders</b>, cada uno con su <b>researcher</b> como herramienta (orquestación LLM); el parqué los lanza en bucle con código.</li>
+<li>Dos agentes por tener instrucciones y herramientas distintas, no por imitar roles humanos.</li>
+<li><code>reset_traders</code> crea cuatro cuentas de 10.000 $ con estrategias de inversores célebres; el autor conserva las suyas de hace un año (p. ej. Warren).</li>
+</ul>
+</article>
+
+<article id="l125"><h2>125. Día 4 · Conectar servidores MCP y el investigador como herramienta</h2>
+<ul>
+<li><code>mcp_servers.py</code>: parámetros de mercado, <b>servidores del trader</b> (cuentas, push, mercado; timeout 120 s) y <b>del investigador</b> (fetch, Tavily, memoria libSQL).</li>
+<li>Memoria separada <b>por agente</b> para no contaminar estrategias.</li>
+<li>Seis servidores, 17 herramientas (37 s la primera vez); Tavily filtrado a búsqueda.</li>
+<li><code>get_researcher_tool</code> con <code>as_tool</code>; Warren tarda 57 s, decide no operar y lo notifica.</li>
+<li>Las trazas muestran cuentas, investigación, memoria, ratios y push.</li>
+</ul>
+</article>
+
+<article id="l126"><h2>126. Día 4 · Orquestar el parqué y abrir el panel Gradio</h2>
+<ul>
+<li><code>trading_floor.py</code>: bucle que lanza los cuatro traders con <code>asyncio.gather</code> cada N minutos.</li>
+<li><code>.env</code>: <code>RUN_EVERY_N_MINUTES</code> (60), <code>RUN_EVEN_WHEN_MARKET_IS_CLOSED</code>, <code>USE_MANY_MODELS</code>.</li>
+<li>Panel Gradio (<code>uv run app.py</code>) mejorado con Claude Code: traders, rentabilidad, trazas, cartera y operaciones.</li>
+<li>Resultados históricos del autor: todos ganan (Soros casi triplica), probablemente por la subida del mercado y la apuesta por semiconductores.</li>
+<li><b>Reto próximo:</b> hacerlo propio.</li>
+</ul>
+</article>
+
+<article id="l127"><h2>127. Día 5 · Observabilidad, evaluación y feedback para los traders</h2>
+<ul>
+<li><b>Observabilidad:</b> <code>traces.py</code> define <code>LogTracer</code> (<code>TracingProcessor</code>) con <code>on_trace_*</code> y <code>on_span_*</code>, guardando en SQLite; se registra con <code>add_trace_processor</code>.</li>
+<li><b>Evaluación:</b> la métrica es la rentabilidad real de la cartera.</li>
+<li>Herramienta <b><code>change_strategy</code></b> y prompts (<code>templates.py</code>) con un mensaje de <b>rebalanceo</b> que pide aprender de los resultados.</li>
+<li>Se puede reforzar, incluso con un agente propio.</li>
+</ul>
+</article>
+
+<article id="l128"><h2>128. Día 5 · Publicar la app: backend FastAPI y front React</h2>
+<ul>
+<li>Para producción completa remite a su curso Production Track.</li>
+<li><code>backend/api.py</code> (<b>FastAPI</b>) expone traders, carteras, mercado y logs: <code>uv run uvicorn backend.api:app --port 8000</code>.</li>
+<li><b>Frontend Vite + TypeScript</b> escrito con Claude Code: <code>npm run dev</code>.</li>
+<li>Parqué: <code>uv run -m backend.trading_floor</code>; modelos GPT 5.5, DeepSeek V4, Gemini 3.5 Flash y Grok 4.3.</li>
+<li>En vivo: operaciones y notificaciones (Ray, George y Warren operan; Kathy no); las estrategias pueden evolucionar.</li>
+</ul>
+</article>
+
+<article id="l129"><h2>129. Día 5 · Revisar trazas y reto final del parqué</h2>
+<ul>
+<li>En las trazas, George hace <b>58 llamadas</b> a herramientas y usa el investigador dos veces: efecto de la orquestación por LLM.</li>
+<li>Cada ejecución es distinta.</li>
+<li><b>Reto:</b> ampliar con más MCP (Playwright, Qdrant, marketplaces) y mejor feedback, o llevarlo a otro negocio con resultados medibles.</li>
+</ul>
+</article>
+
+<article id="l130"><h2>130. Día 5 · Elegir framework y 10 cosas que sí importan</h2>
+<ul>
+<li>El framework <b>importa poco</b>: elige según estilo y equipo (el suyo: OpenAI Agents SDK con mucho MCP).</li>
+<li>Importa: empezar por el <b>problema de negocio</b>; <b>medirlo</b>; empezar <b>orquestando con código</b>; construir <b>de abajo arriba</b>; empezar <b>simple</b> (una llamada).</li>
+<li>Empezar con modelo grande y luego reducir; <b>context engineering</b> amplio; <b>iterar prompts</b>; <b>mirar las trazas</b>; actuar como <b>científico</b>.</li>
+<li>Y, como extra, disfrutar el proceso.</li>
+</ul>
+</article>
+
+<article id="l131"><h2>131. Día 5 · Cierre del curso</h2>
+<ul>
+<li>Repaso: gemelo digital, SDR y deep research, equipo CrewAI, capas LangChain y Sidekick, gira de frameworks y Agent Loop, MCP y parqué de traders.</li>
+<li>Misión: ampliar el simulador o llevarlo a otro sector.</li>
+<li>Pide valorar el curso y remite al documento final con sus otros cursos.</li>
+</ul>
+</article>
+
+<article id="l132"><h2>132. Lección extra: tus enlaces exclusivos (artículo)</h2>
+<ul>
+<li>Artículo con enlaces con descuento a sus seis cursos: AI Builder, AI Coder, AI Leader y AI Engineer (Core, Agentic y Production).</li>
+<li>Se complementan con poco solapamiento; el orden natural es del 1 al 6, aunque vale cualquiera.</li>
+<li>Builder, Coder y Leader para público amplio; Core y Agentic para perfiles técnicos; Production, el más avanzado.</li>
+<li>Los descuentos se renuevan hacia el día 5 de cada mes (puede haber unas horas a precio normal).</li>
+</ul>
+<p><b>Enlaces:</b></p><ul><li><a href="https://offer.propagated.ai/ai-builder">AI Builder: Create Agents, Voice Agents &amp; Automations in n8n</a></li><li><a href="https://offer.propagated.ai/ai-coder">AI Coder: Complete Claude Code &amp; Coding Agents Course</a></li><li><a href="https://offer.propagated.ai/ai-leader">AI Leader: Generative AI &amp; Agentic AI for Leaders &amp; Founders</a></li><li><a href="https://offer.propagated.ai/ai-engineer-core">AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents</a></li><li><a href="https://offer.propagated.ai/ai-engineer-agentic">AI Engineer Agentic Track: The Complete Agent &amp; MCP Course</a></li><li><a href="https://offer.propagated.ai/ai-engineer-production">AI Engineer Production Track: Deploy LLMs &amp; Agents at Scale</a></li></ul>
+</article>
+
+</main>
+</div>
+</body>
+</html>
